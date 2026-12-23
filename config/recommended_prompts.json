@@ -1,0 +1,7 @@
+{
+  "_note": "Prompts worth tracking for themes with fewer than two tracked prompts. test_prompts.py can test-run them with a key.",
+  "Getting the stock count to match the shelf": ["How often should a food wholesaler do cycle counts?", "What software keeps warehouse stock counts accurate?"],
+  "Reordering before the shelf runs empty": ["How do small distributors set reorder points for seasonal lines?"],
+  "Coping with late orders and same-day changes": ["How should a wholesaler handle same-day order changes?"],
+  "Keeping drivers and pickers past the first season": ["How can a food distributor keep delivery drivers longer?"]
+}

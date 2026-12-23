@@ -1,0 +1,41 @@
+{
+  "_note": "Invented themes. A keyword matches whole words; a trailing * matches word beginnings. First matching theme wins, so order runs from specific to broad.",
+  "unmapped": "Outside the current story",
+  "context_terms": ["wholesal*", "distributor*", "warehouse*", "deliver*", "grocer*", "restaurant*", "pallet*", "depot*", "produce", "drop", "drops", "driver*", "picker*", "van", "vans", "safety stock", "reorder point*", "order cut-off*"],
+  "noise_terms": ["giveaway", "coupon code", "fantasy league", "short story", "investor call"],
+  "themes": [
+    {"name": "Keeping the cold chain honest from dock to door", "short": "the cold chain", "pillar": 1, "needs_context": false,
+     "keywords": ["cold chain", "chiller*", "refrigerat*", "temperature log*", "reefer*", "thermometer*", "fridge van*"],
+     "buyer_question": "A wholesaler asked how to prove a delivery stayed cold the whole way.",
+     "buyer_concern": "A wholesaler worried that a warm half hour on the dock goes unrecorded."},
+    {"name": "Moving short-life stock before it spoils", "short": "short-life stock", "pillar": 1, "needs_context": false,
+     "keywords": ["spoil*", "shelf life", "use by", "use-by", "food waste", "short dated", "short-dated", "write-off*", "write off*", "expir*"],
+     "buyer_question": "A wholesaler asked which short-life lines to discount first.",
+     "buyer_concern": "A wholesaler worried that spoiled stock only shows up at month end."},
+    {"name": "Planning delivery routes around real drop times", "short": "delivery routes", "pillar": 2, "needs_context": false,
+     "keywords": ["route plan*", "delivery route*", "routes", "drop time*", "delivery window*", "multi-drop", "multi drop", "unloading"],
+     "buyer_question": "A wholesaler asked how to plan routes when kitchens take different times to unload.",
+     "buyer_concern": "A wholesaler worried that planned drop times never match the day."},
+    {"name": "Coping with late orders and same-day changes", "short": "late orders", "pillar": 2, "needs_context": true,
+     "keywords": ["late order*", "same-day", "same day", "cut-off*", "cutoff*", "order change*", "last minute", "last-minute", "add-on order*"],
+     "buyer_question": "A wholesaler asked where to set the order cut-off without losing customers.",
+     "buyer_concern": "A wholesaler worried that late changes wreck the morning load."},
+    {"name": "Getting the stock count to match the shelf", "short": "stock counts", "pillar": 0, "needs_context": false,
+     "keywords": ["stock count*", "cycle count*", "stocktake*", "inventory accuracy", "stock accuracy", "phantom stock", "miscount*", "barcode*"],
+     "buyer_question": "A wholesaler asked how often to count fast lines.",
+     "buyer_concern": "A wholesaler worried that the system and the shelf disagree every morning."},
+    {"name": "Reordering before the shelf runs empty", "short": "reordering", "pillar": 0, "needs_context": true,
+     "keywords": ["reorder*", "re-order*", "out of stock", "stockout*", "safety stock", "forecast*", "minimum order*", "lead time*"],
+     "buyer_question": "A wholesaler asked how much safety stock is enough for a seasonal line.",
+     "buyer_concern": "A wholesaler worried about running out while cash sits in slow stock."},
+    {"name": "Keeping drivers and pickers past the first season", "short": "crew retention", "pillar": 3, "needs_context": true,
+     "keywords": ["shift pattern*", "driver shortage*", "keep delivery drivers", "retention", "night shift*", "training", "rota", "rotas", "turnover", "new starter*"],
+     "buyer_question": "A wholesaler asked how to make early shifts easier to keep.",
+     "buyer_concern": "A wholesaler worried that new pickers leave before they are trained."}
+  ],
+  "reviewed": [
+    {"contains": "forecast for the coast this weekend", "theme": "unmapped"},
+    {"contains": "shelf life of a houseplant", "theme": "unmapped"},
+    {"contains": "count the fridge first", "theme": "Getting the stock count to match the shelf"}
+  ]
+}

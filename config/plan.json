@@ -1,0 +1,16 @@
+{
+  "_note": "Invented calendar and content rules.",
+  "weeks": 4,
+  "post_days": ["Tue", "Thu"],
+  "articles_per_leader": 2,
+  "min_cluster_signals": 9,
+  "draft_words": [250, 750],
+  "format": "LinkedIn article",
+  "topics_range": [4, 12],
+  "min_citations": 2,
+  "max_charts": 2,
+  "chart_rows": [2, 5],
+  "stats_range": [3, 4],
+  "quote_max_chars": 160,
+  "signal_match": {"min_keep": 3, "max_keep": 8, "floor": 0.05}
+}

@@ -1,0 +1,384 @@
+{
+ "kind": "Listing",
+ "data": {
+  "children": [
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s000",
+     "title": "How do you prove a delivery stayed in the cold chain?",
+     "selftext": "The kitchen wants a record and all I have is the chiller log.",
+     "subreddit": "foodwholesale",
+     "score": 8,
+     "num_comments": 29,
+     "created_utc": 1748095200,
+     "permalink": "/r/foodwholesale/comments/s000/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s001",
+     "title": "Is one temperature log per van enough?",
+     "selftext": "We run fridge vans with two zones and I am not sure one reading covers both.",
+     "subreddit": "foodwholesale",
+     "score": 63,
+     "num_comments": 29,
+     "created_utc": 1748070000,
+     "permalink": "/r/foodwholesale/comments/s001/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s002",
+     "title": "Chiller door left open again",
+     "selftext": "Our cold chain looks fine on paper. How would I even know how long the dock wait was?",
+     "subreddit": "depotlife",
+     "score": 40,
+     "num_comments": 26,
+     "created_utc": 1748862000,
+     "permalink": "/r/depotlife/comments/s002/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s003",
+     "title": "Which salad lines do you discount first?",
+     "selftext": "Food waste is eating the margin. Do you go by days left or by cases?",
+     "subreddit": "vanandvat",
+     "score": 6,
+     "num_comments": 17,
+     "created_utc": 1748779200,
+     "permalink": "/r/vanandvat/comments/s003/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s004",
+     "title": "Shelf life on soft cheese is a guessing game",
+     "selftext": "We only find the write-offs at month end. How do others spot them sooner?",
+     "subreddit": "vanandvat",
+     "score": 31,
+     "num_comments": 29,
+     "created_utc": 1748282400,
+     "permalink": "/r/vanandvat/comments/s004/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s005",
+     "title": "Anyone donate short dated stock?",
+     "selftext": "What does the paperwork look like? Shelf life is two days by the time we notice.",
+     "subreddit": "vanandvat",
+     "score": 39,
+     "num_comments": 10,
+     "created_utc": 1748876400,
+     "permalink": "/r/vanandvat/comments/s005/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s006",
+     "title": "What do you do with berries on a Friday?",
+     "selftext": "They spoil by Monday and our food waste bin is full of them.",
+     "subreddit": "foodwholesale",
+     "score": 3,
+     "num_comments": 29,
+     "created_utc": 1748260800,
+     "permalink": "/r/foodwholesale/comments/s006/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s007",
+     "title": "Route planning keeps going wrong at the schools",
+     "selftext": "The software gives every stop ten minutes. How do you set unloading times?",
+     "subreddit": "vanandvat",
+     "score": 56,
+     "num_comments": 3,
+     "created_utc": 1747929600,
+     "permalink": "/r/vanandvat/comments/s007/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s008",
+     "title": "Delivery routes for 40 cafes, by hand?",
+     "selftext": "Is a spreadsheet mad at this size? Route planning takes my whole afternoon.",
+     "subreddit": "foodwholesale",
+     "score": 43,
+     "num_comments": 23,
+     "created_utc": 1748358000,
+     "permalink": "/r/foodwholesale/comments/s008/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s009",
+     "title": "Do drivers get a say in your delivery routes?",
+     "selftext": "Ours know every slow door. The route plan does not.",
+     "subreddit": "foodwholesale",
+     "score": 15,
+     "num_comments": 4,
+     "created_utc": 1748707200,
+     "permalink": "/r/foodwholesale/comments/s009/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s010",
+     "title": "What is a fair delivery window for a small cafe?",
+     "selftext": "They all want 6am. Delivery routes do not work like that.",
+     "subreddit": "vanandvat",
+     "score": 14,
+     "num_comments": 11,
+     "created_utc": 1748433600,
+     "permalink": "/r/vanandvat/comments/s010/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s011",
+     "title": "Which software is worth paying for if I only need route planning?",
+     "selftext": "Comparing Osterhaul vs a spreadsheet. The price is hard to defend.",
+     "subreddit": "foodwholesale",
+     "score": 47,
+     "num_comments": 28,
+     "created_utc": 1746946800,
+     "permalink": "/r/foodwholesale/comments/s011/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s012",
+     "title": "Where do you set your order cut-off?",
+     "selftext": "Late orders wreck the morning load and I am tired of climbing into vans.",
+     "subreddit": "vanandvat",
+     "score": 52,
+     "num_comments": 17,
+     "created_utc": 1746910800,
+     "permalink": "/r/vanandvat/comments/s012/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s013",
+     "title": "Same-day changes: charge for them or not?",
+     "selftext": "A same-day fee feels fair to us. Would your restaurant customers walk?",
+     "subreddit": "vanandvat",
+     "score": 40,
+     "num_comments": 3,
+     "created_utc": 1746543600,
+     "permalink": "/r/vanandvat/comments/s013/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s014",
+     "title": "How often do you do a stock count on fast lines?",
+     "selftext": "We do a full stocktake twice a year and it is out by lunchtime.",
+     "subreddit": "depotlife",
+     "score": 49,
+     "num_comments": 14,
+     "created_utc": 1746630000,
+     "permalink": "/r/depotlife/comments/s014/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s015",
+     "title": "Stock count says 12, shelf says 9",
+     "selftext": "Phantom stock on oil every single week. Where do you start looking?",
+     "subreddit": "vanandvat",
+     "score": 52,
+     "num_comments": 30,
+     "created_utc": 1747051200,
+     "permalink": "/r/vanandvat/comments/s015/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s016",
+     "title": "Is a barcode scanner enough to fix the stock count?",
+     "selftext": "Or do we just scan the wrong thing faster?",
+     "subreddit": "foodwholesale",
+     "score": 8,
+     "num_comments": 8,
+     "created_utc": 1747652400,
+     "permalink": "/r/foodwholesale/comments/s016/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s017",
+     "title": "Anyone moved from a yearly stocktake to cycle counts?",
+     "selftext": "What did you stop doing to find the time?",
+     "subreddit": "foodwholesale",
+     "score": 54,
+     "num_comments": 23,
+     "created_utc": 1748174400,
+     "permalink": "/r/foodwholesale/comments/s017/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s018",
+     "title": "Quillstock or a clipboard for the stock count?",
+     "selftext": "I need a system the night team will use. Which software would you recommend?",
+     "subreddit": "depotlife",
+     "score": 24,
+     "num_comments": 14,
+     "created_utc": 1748196000,
+     "permalink": "/r/depotlife/comments/s018/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s019",
+     "title": "How much safety stock on seasonal lines?",
+     "selftext": "Asparagus goes from nothing to everything in our warehouse. I am struggling to set it.",
+     "subreddit": "depotlife",
+     "score": 60,
+     "num_comments": 20,
+     "created_utc": 1748185200,
+     "permalink": "/r/depotlife/comments/s019/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s020",
+     "title": "Your reorder point, in one sentence?",
+     "selftext": "I want to explain safety stock to our new warehouse buyer without a spreadsheet.",
+     "subreddit": "depotlife",
+     "score": 41,
+     "num_comments": 7,
+     "created_utc": 1747656000,
+     "permalink": "/r/depotlife/comments/s020/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s021",
+     "title": "Do your pickers know their shift pattern a month ahead?",
+     "selftext": "Ours get four days and the warehouse turnover shows it.",
+     "subreddit": "depotlife",
+     "score": 13,
+     "num_comments": 10,
+     "created_utc": 1748534400,
+     "permalink": "/r/depotlife/comments/s021/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s022",
+     "title": "Driver shortage or just bad rotas?",
+     "selftext": "Honest question. Our van drivers say the driver shortage starts with the rota.",
+     "subreddit": "vanandvat",
+     "score": 51,
+     "num_comments": 3,
+     "created_utc": 1748793600,
+     "permalink": "/r/vanandvat/comments/s022/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s023",
+     "title": "What is the best shelf life of a houseplant?",
+     "selftext": "Asking for a windowsill.",
+     "subreddit": "depotlife",
+     "score": 18,
+     "num_comments": 5,
+     "created_utc": 1747414800,
+     "permalink": "/r/depotlife/comments/s023/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s024",
+     "title": "Who won the food waste giveaway?",
+     "selftext": "I had ticket nine.",
+     "subreddit": "vanandvat",
+     "score": 32,
+     "num_comments": 24,
+     "created_utc": 1746993600,
+     "permalink": "/r/vanandvat/comments/s024/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s025",
+     "title": "Is there a forecast for the coast this weekend?",
+     "selftext": "Same-day trip, thinking of a swim.",
+     "subreddit": "depotlife",
+     "score": 59,
+     "num_comments": 27,
+     "created_utc": 1746374400,
+     "permalink": "/r/depotlife/comments/s025/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s026",
+     "title": "Как вы считаете остатки на складе?",
+     "selftext": "Мы считаем вручную. stock count",
+     "subreddit": "vanandvat",
+     "score": 16,
+     "num_comments": 4,
+     "created_utc": 1748548800,
+     "permalink": "/r/vanandvat/comments/s026/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s027",
+     "title": "How often do you do a stock count on fast lines ??",
+     "selftext": "We do a full stocktake twice a year and it is out by lunchtime.",
+     "subreddit": "vanandvat",
+     "score": 48,
+     "num_comments": 19,
+     "created_utc": 1747069200,
+     "permalink": "/r/vanandvat/comments/s027/sample/"
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "name": "t3_s028",
+     "title": "How did you survive the old stocktake?",
+     "selftext": "",
+     "subreddit": "depotlife",
+     "score": 49,
+     "num_comments": 30,
+     "created_utc": 1743886800,
+     "permalink": "/r/depotlife/comments/s028/sample/"
+    }
+   }
+  ]
+ }
+}

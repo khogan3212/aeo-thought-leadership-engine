@@ -1,0 +1,10 @@
+{
+  "_note": "Invented companies. 'pattern' is a case-insensitive regular expression.",
+  "brand": {"name": "Northwind", "pattern": "\\bnorthwind\\b"},
+  "competitors": [
+    {"name": "Brindlecart", "pattern": "\\bbrindle ?cart\\b"},
+    {"name": "Osterhaul", "pattern": "\\bosterhaul\\b"},
+    {"name": "Quillstock", "pattern": "\\bquill ?stock\\b"},
+    {"name": "Vantrell", "pattern": "\\bvantrell\\b"}
+  ]
+}

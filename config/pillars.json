@@ -1,0 +1,12 @@
+{
+  "_note": "Invented narrative strategy. A pillar's position in the list is the index used everywhere else.",
+  "shift": "Kitchens and small shops order later, in smaller amounts, and expect the van to be right the first time.",
+  "promise": "Northwind gives independent wholesalers one plan for stock, vans and people.",
+  "storyline": "This month: get the count right, then let everything else lean on it.",
+  "pillars": [
+    {"name": "One count to trust", "meaning": "The number on the screen matches the shelf."},
+    {"name": "Fresh, and able to prove it", "meaning": "Dates and temperatures are part of the plan."},
+    {"name": "Calm mornings", "meaning": "Routes and orders bend without breaking."},
+    {"name": "Work people stay for", "meaning": "Good plans make good shifts."}
+  ]
+}

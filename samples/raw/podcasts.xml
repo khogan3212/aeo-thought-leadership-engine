@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>The Back Door (invented)</title>
+  <item>
+   <title>The cold chain starts at your own dock</title>
+   <description>&lt;p&gt;Two depot managers talk through the half hour nobody logs. What would a chiller see if it could talk?&lt;/p&gt;</description>
+   <link>https://example.com/podcast/1</link>
+   <pubDate>Fri, 09 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>Food waste is a planning problem</title>
+   <description>&lt;p&gt;Why spoiled stock is decided a week before it is thrown away.&lt;/p&gt;</description>
+   <link>https://example.com/podcast/2</link>
+   <pubDate>Sun, 01 Jun 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>Dates before numbers</title>
+   <description>&lt;p&gt;A quality lead explains how sorting by shelf life changed the morning meeting.&lt;/p&gt;</description>
+   <link>https://example.com/podcast/3</link>
+   <pubDate>Fri, 23 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>Ask the driver first</title>
+   <description>&lt;p&gt;Delivery routes, slow doors and the ten-minute lie. How do you plan a stop you have never seen?&lt;/p&gt;</description>
+   <link>https://example.com/podcast/4</link>
+   <pubDate>Thu, 08 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>The 5am loading bay</title>
+   <description>&lt;p&gt;Late orders and last-minute changes in the warehouse, hour by hour.&lt;/p&gt;</description>
+   <link>https://example.com/podcast/5</link>
+   <pubDate>Sat, 10 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>Counting without closing</title>
+   <description>&lt;p&gt;How a stocktake became ten small cycle counts a day.&lt;/p&gt;</description>
+   <link>https://example.com/podcast/6</link>
+   <pubDate>Thu, 15 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>The buyer who trusted the number</title>
+   <description>&lt;p&gt;Stock accuracy, and what changes when nobody walks over to check.&lt;/p&gt;</description>
+   <link>https://example.com/podcast/7</link>
+   <pubDate>Thu, 29 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>Ordering for the week ahead</title>
+   <description>&lt;p&gt;Forecasts, minimum orders and nervous buyers at a family distributor.&lt;/p&gt;</description>
+   <link>https://example.com/podcast/8</link>
+   <pubDate>Tue, 13 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>Staying power on the night shift</title>
+   <description>&lt;p&gt;What makes a picker stay in a warehouse after the first season?&lt;/p&gt;</description>
+   <link>https://example.com/podcast/9</link>
+   <pubDate>Sun, 11 May 2025 07:00:00 +0000</pubDate>
+  </item>
+  <item>
+   <title>Our favourite pasta shapes</title>
+   <description>&lt;p&gt;A summer special with no work talk at all.&lt;/p&gt;</description>
+   <link>https://example.com/podcast/10</link>
+   <pubDate>Sat, 31 May 2025 07:00:00 +0000</pubDate>
+  </item>
+ </channel>
+</rss>

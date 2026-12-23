@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<rss version="2.0"><channel><title>Test feed</title>
+<item><title>Shelf life, explained</title><description>&lt;p&gt;Why Osterhaul &amp;amp; others count &lt;b&gt;days&lt;/b&gt;.&lt;/p&gt;</description><link>https://example.com/f/1</link><pubDate>Wed, 28 May 2025 07:00:00 +0000</pubDate></item>
+<item><title>Too old</title><link>https://example.com/f/2</link><pubDate>Mon, 01 Jan 2024 07:00:00 +0000</pubDate></item>
+<item><title>No date</title><link>https://example.com/f/3</link></item>
+</channel></rss>

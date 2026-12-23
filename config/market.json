@@ -1,0 +1,36 @@
+{
+  "_note": "Invented research. The organisations, studies and figures do not exist and every link goes to example.com.",
+  "shifts": [
+    {"pillar": 0, "title": "Counting moves from once a quarter to every day",
+     "summary": "Wholesalers are swapping the big stocktake for small counts that never stop.",
+     "stat": {"v": "43%", "l": "of surveyed depots count some lines daily"},
+     "cites": [
+       {"label": "Harbour Trade Institute, Depot Habits Survey (2024)", "url": "https://example.com/harbour/depot-habits", "fact": "43% of surveyed depots count some lines every day, against 19% two years earlier.", "sentence": "A survey of depots found that 43% now count some lines every day, against 19% two years earlier", "chart": {"title": "Daily counting has more than doubled", "subtitle": "Depots that count some lines every day", "type": "column", "unit": "%", "rows": [["Two years earlier", 19], ["Latest survey", 43]], "hl": 1}},
+       {"label": "Millrace Research, Shelf Audit (2025)", "url": "https://example.com/millrace/shelf-audit", "fact": "In 27 audited warehouses, one line in 14 had a wrong count.", "sentence": "An audit of 27 warehouses found that one line in 14 had a wrong count"},
+       {"label": "Fenwick & Rowe, Buying Desk Study (2024)", "url": "https://example.com/fenwick/buying-desk", "fact": "Buyers spend 52 minutes a day checking numbers they already have on screen.", "sentence": "Buyers told one study that they spend 52 minutes a day checking numbers they already have on screen"}
+     ]},
+    {"pillar": 1, "title": "Kitchens ask for proof, not promises",
+     "summary": "Customers now ask for temperature and date records along with the food.",
+     "stat": {"v": "61%", "l": "of kitchens asked a supplier for a temperature record"},
+     "cites": [
+       {"label": "Kitchen Supply Forum, Trust at the Back Door (2025)", "url": "https://example.com/ksf/back-door", "fact": "61% of kitchens asked a supplier for a temperature record in the past year; 24% received one the same day.", "sentence": "In one poll, 61% of kitchens had asked a supplier for a temperature record, and 24% got it the same day", "chart": {"title": "Many kitchens ask, few hear back that day", "subtitle": "Share of kitchens polled", "type": "bar", "unit": "%", "rows": [["Asked for a record", 61], ["Got it the same day", 24]], "hl": 0}},
+       {"label": "Millrace Research, Waste Diary (2024)", "url": "https://example.com/millrace/waste-diary", "fact": "Sites that reviewed dates each morning threw away 18% less than sites that reviewed them weekly.", "sentence": "Sites that reviewed dates each morning threw away 18% less than sites that did it weekly"},
+       {"label": "Harbour Trade Institute, Dock Timing Note (2025)", "url": "https://example.com/harbour/dock-timing", "fact": "Chilled pallets waited a median of 22 minutes on the dock.", "sentence": "Chilled pallets wait a median of 22 minutes on the dock, according to a timing study"}
+     ]},
+    {"pillar": 2, "title": "Orders come later and change more often",
+     "summary": "The order book now closes hours before the van leaves, and sometimes after it is loaded.",
+     "stat": {"v": "1 in 3", "l": "orders change after they are placed"},
+     "cites": [
+       {"label": "Fenwick & Rowe, Order Book Review (2025)", "url": "https://example.com/fenwick/order-book", "fact": "1 in 3 orders changed after it was placed, and 11% changed after the van was loaded.", "sentence": "A review of order books found that 1 in 3 orders changed after it was placed, and 11% changed after the van was loaded"},
+       {"label": "Lantern Logistics Group, Minutes at the Kerb (2024)", "url": "https://example.com/lantern/kerb", "fact": "Average unloading took 7 minutes at a cafe, 16 at a hotel and 26 at a school.", "sentence": "Unloading took 7 minutes at a cafe, 16 at a hotel and 26 at a school in one kerbside study", "chart": {"title": "A school drop takes far longer than a cafe", "subtitle": "Average minutes to unload", "type": "bar", "unit": " min", "rows": [["Cafe", 7], ["Hotel", 16], ["School", 26]], "hl": 2}},
+       {"label": "Kitchen Supply Forum, Morning Calls (2024)", "url": "https://example.com/ksf/morning-calls", "fact": "58% of calls to suppliers before 9am ask where the van is.", "sentence": "Before 9am, 58% of calls to suppliers ask where the van is"}
+     ]},
+    {"pillar": 3, "title": "The first months decide who stays",
+     "summary": "Depots lose most of the people they lose before those people are fully trained.",
+     "stat": {"v": "9 weeks", "l": "median stay of pickers who left in year one"},
+     "cites": [
+       {"label": "Lantern Logistics Group, First Season Report (2025)", "url": "https://example.com/lantern/first-season", "fact": "Pickers who left in their first year stayed a median of 9 weeks.", "sentence": "Pickers who left in their first year stayed a median of 9 weeks, one report found"},
+       {"label": "Harbour Trade Institute, Rota Notice Study (2024)", "url": "https://example.com/harbour/rota-notice", "fact": "37% of depot staff see their rota less than a week ahead, and 64% would trade pay for more notice.", "sentence": "In a study of depot staff, 37% see their rota less than a week ahead, and 64% would trade some pay for more notice", "chart": {"title": "Notice matters more than many depots think", "subtitle": "Share of depot staff", "type": "bar", "unit": "%", "rows": [["See rota under a week ahead", 37], ["Would trade pay for notice", 64]], "hl": 1}}
+     ]}
+  ]
+}

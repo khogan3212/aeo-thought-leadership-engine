@@ -1,0 +1,20 @@
+{
+  "_note": "Search terms and limits for the connectors. All invented apart from public API addresses in the code. feeds is empty: add the RSS feeds you follow.",
+  "window_days": 35,
+  "calls": {
+    "internal_title": "\\[team\\]|\\binterview\\b|\\btraining session\\b",
+    "logistics_terms": ["invoice*", "resend", "calendar", "reschedul*", "slides", "purchase order", "next meeting", "talk monday"],
+    "ask_terms": ["how do*", "how can", "what is", "is there", "can we", "worr*", "concern*", "struggl*", "not sure", "problem", "need a", "we are trying", "we're trying"]
+  },
+  "reddit": {
+    "keywords": ["cold chain", "food waste", "route planning", "delivery routes", "stock count", "stocktake", "order cut-off", "same-day", "safety stock", "shelf life", "driver shortage", "shift pattern"],
+    "max_signals": 60, "results_per_keyword": 15
+  },
+  "gsc": {"row_limit": 400, "min_chars": 9, "min_words": 3, "min_impressions": 8},
+  "podcasts": {
+    "feeds": {},
+    "queries": ["food wholesale operations", "cold chain logistics", "warehouse stock accuracy", "last mile food delivery"],
+    "topics": ["cold chain", "food waste", "shelf life", "spoil*", "rout*", "stock*", "warehouse*", "deliver*", "driver*", "reorder*", "forecast*", "short-dated", "late order*", "cut-off*", "night shift*"],
+    "max_signals": 40
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_note": "Terms that may not appear in public copy, and the only company figures an article may use. Every figure must also be in context/business_overview.md.",
+  "internal_terms": ["demand score", "answer gap", "visibility gap", "signal strength", "tracked prompt", "share of ai answers", "sales call"],
+  "company_figures": [
+    {"figure": "1,940", "noun": "wholesalers"},
+    {"figure": "6.2 million", "noun": "deliveries"}
+  ]
+}

@@ -1,0 +1,114 @@
+[
+ {
+  "call_id": "sample-01",
+  "line": 0,
+  "title": "Product walk-through",
+  "excerpt": "We are trying to show the hospital kitchen that the chiller stayed right all night, how do we do that without printing pages?",
+  "held_on": "2025-05-11"
+ },
+ {
+  "call_id": "sample-01",
+  "line": 1,
+  "title": "Product walk-through",
+  "excerpt": "My problem is the dock, honestly, the cold chain just goes quiet there for a while and nobody owns it.",
+  "held_on": "2025-05-21"
+ },
+ {
+  "call_id": "sample-02",
+  "line": 2,
+  "title": "First conversation",
+  "excerpt": "How can we see which yoghurt is going to expire before the weekend rather than after it?",
+  "held_on": "2025-06-02"
+ },
+ {
+  "call_id": "sample-02",
+  "line": 3,
+  "title": "First conversation",
+  "excerpt": "I'm worried that the write-offs only turn up when finance closes the month and by then it is history.",
+  "held_on": "2025-05-09"
+ },
+ {
+  "call_id": "sample-03",
+  "line": 4,
+  "title": "Follow-on demo",
+  "excerpt": "Is there a way to give the big hotel its own unloading time, because the routes always slip after that one?",
+  "held_on": "2025-05-31"
+ },
+ {
+  "call_id": "sample-03",
+  "line": 5,
+  "title": "Follow-on demo",
+  "excerpt": "We are struggling with delivery windows since the new cafes joined, the plan and the day never look alike.",
+  "held_on": "2025-05-16"
+ },
+ {
+  "call_id": "sample-04",
+  "line": 6,
+  "title": "First conversation",
+  "excerpt": "Can we close late orders for the coast van earlier than for the town van?",
+  "held_on": "2025-05-24"
+ },
+ {
+  "call_id": "sample-04",
+  "line": 7,
+  "title": "Product walk-through",
+  "excerpt": "The last-minute changes are the bit that worries me, my warehouse lead takes them on her own phone.",
+  "held_on": "2025-05-30"
+ },
+ {
+  "call_id": "sample-05",
+  "line": 8,
+  "title": "Follow-on demo",
+  "excerpt": "How do other people get the stock count right when the night team picks from two places at once?",
+  "held_on": "2025-06-02"
+ },
+ {
+  "call_id": "sample-05",
+  "line": 9,
+  "title": "First conversation",
+  "excerpt": "I'm not sure anyone here believes the stock count, so everybody goes and has a look.",
+  "held_on": "2025-05-21"
+ },
+ {
+  "call_id": "sample-06",
+  "line": 10,
+  "title": "Product walk-through",
+  "excerpt": "What is a sensible reorder level for a line that my warehouse only sells in summer?",
+  "held_on": "2025-05-29"
+ },
+ {
+  "call_id": "sample-06",
+  "line": 11,
+  "title": "First conversation",
+  "excerpt": "Is there anything that helps with rotas, our new warehouse pickers are gone before the training ends?",
+  "held_on": "2025-05-25"
+ },
+ {
+  "call_id": "sample-07",
+  "line": 12,
+  "title": "Product walk-through",
+  "excerpt": "Could you resend the invoice for the barcode scanners before Thursday?",
+  "held_on": "2025-05-08"
+ },
+ {
+  "call_id": "sample-07",
+  "line": 13,
+  "title": "Follow-on demo",
+  "excerpt": "Let us talk Monday about the chiller slides, I have a train.",
+  "held_on": "2025-05-17"
+ },
+ {
+  "call_id": "sample-08",
+  "line": 14,
+  "title": "[Team] role practice",
+  "excerpt": "How would you explain cycle counts to a wholesaler who has never done one?",
+  "held_on": "2025-05-30"
+ },
+ {
+  "call_id": "sample-08",
+  "line": 15,
+  "title": "Interview, warehouse role",
+  "excerpt": "What is the hardest stocktake you have worked on?",
+  "held_on": "2025-06-02"
+ }
+]

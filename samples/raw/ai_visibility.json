@@ -1,0 +1,178 @@
+[
+ {
+  "prompt": "What is the best cold chain monitoring software for food wholesalers?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 84,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.11,
+  "competitors": [
+   {
+    "name": "Vantrell",
+    "share": 0.46
+   },
+   {
+    "name": "Osterhaul",
+    "share": 0.19
+   },
+   {
+    "name": "Quillstock",
+    "share": 0.07
+   }
+  ],
+  "branded": false
+ },
+ {
+  "prompt": "How can a small distributor prove a delivery stayed refrigerated?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 76,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.17,
+  "competitors": [
+   {
+    "name": "Vantrell",
+    "share": 0.29
+   },
+   {
+    "name": "Brindlecart",
+    "share": 0.08
+   }
+  ],
+  "branded": false
+ },
+ {
+  "prompt": "How do food wholesalers reduce waste on short-dated stock?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 91,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.23,
+  "competitors": [
+   {
+    "name": "Vantrell",
+    "share": 0.21
+   },
+   {
+    "name": "Quillstock",
+    "share": 0.14
+   }
+  ],
+  "branded": false
+ },
+ {
+  "prompt": "Which tools track shelf life in a warehouse?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 68,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.09,
+  "competitors": [
+   {
+    "name": "Quillstock",
+    "share": 0.38
+   },
+   {
+    "name": "Vantrell",
+    "share": 0.26
+   }
+  ],
+  "branded": false
+ },
+ {
+  "prompt": "What is the easiest route planning software for multi-drop food delivery?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 112,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.14,
+  "competitors": [
+   {
+    "name": "Osterhaul",
+    "share": 0.58
+   },
+   {
+    "name": "Brindlecart",
+    "share": 0.41
+   },
+   {
+    "name": "Vantrell",
+    "share": 0.05
+   }
+  ],
+  "branded": false
+ },
+ {
+  "prompt": "How should I plan delivery routes when unloading times vary?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 73,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.27,
+  "competitors": [
+   {
+    "name": "Osterhaul",
+    "share": 0.33
+   },
+   {
+    "name": "Brindlecart",
+    "share": 0.12
+   }
+  ],
+  "branded": false
+ },
+ {
+  "prompt": "How do wholesalers manage late orders?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 59,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.31,
+  "competitors": [
+   {
+    "name": "Brindlecart",
+    "share": 0.22
+   }
+  ],
+  "branded": false
+ },
+ {
+  "prompt": "Is Northwind good for stock counts?",
+  "window": "2025-05-05..2025-06-01",
+  "answers": 47,
+  "platforms": [
+   "Assistant A",
+   "Assistant B",
+   "Assistant C"
+  ],
+  "brand_share": 0.98,
+  "competitors": [
+   {
+    "name": "Quillstock",
+    "share": 0.36
+   }
+  ],
+  "branded": true
+ }
+]

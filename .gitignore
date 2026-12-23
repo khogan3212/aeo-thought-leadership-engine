@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*token*.json
+credentials/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.data/
+.tmp/
+dist/

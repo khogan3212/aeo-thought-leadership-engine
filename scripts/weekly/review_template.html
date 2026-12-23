@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article plan</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#eef2ee;--panel:#fff;--ink:#15211b;--soft:#52625a;--line:#d3dcd5;--accent:#0c5b45;--tint:#dfece5;--warn:#9a4413;--warn-tint:#f8e8dc;
+  --sans:"Avenir Next","Segoe UI",system-ui,sans-serif;--read:"Iowan Old Style",Charter,Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1{font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:18px;line-height:1.3;font-weight:650}
+h3{font-size:16px;font-weight:650}
+a{color:var(--accent);text-underline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.soft{color:var(--soft)} .small{font-size:14px} .num{font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+header b{font-size:17px;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:15px}
+nav a:hover{background:#2c3b34} nav a[aria-current]{background:#fff;color:var(--ink)}
+main.wrap{padding-top:32px;padding-bottom:56px;min-height:70vh} main:focus{outline:none}
+footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:14px;color:var(--soft)}
+.head{display:grid;gap:8px;max-width:68ch;margin-bottom:24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.stack>*+*{margin-top:20px}
+.btn{background:var(--panel);border:1px solid #a9b8ae;border-radius:7px;padding:8px 14px;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--ink)} .btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.warn[aria-pressed=true]{background:var(--warn);border-color:var(--warn)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=search],textarea{background:#fff;border:1px solid #a9b8ae;border-radius:7px;padding:8px 10px;max-width:100%}
+.filters{margin-bottom:20px} .filters label{font-size:14px;color:var(--soft);display:grid;gap:3px}
+.filters .btn{align-self:end}
+.back{display:inline-block;margin-bottom:14px;font-size:15px}
+/* plan */
+.week{display:grid;grid-template-columns:130px 1fr 1fr;gap:16px;padding:18px 0;border-top:1px solid #bccabf}
+.week>p{font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:6px;grid-template-rows:auto auto 1fr auto;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--accent)} .card h2{font-size:19px;color:var(--accent)}
+.card .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:14px;font-weight:600;color:var(--soft)} .tag.ok{color:var(--accent)} .tag.no{color:var(--warn)}
+/* article */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.side{position:sticky;top:16px}
+.side textarea{width:100%;min-height:92px;resize:vertical;margin-top:4px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px} dl.facts dt{color:var(--soft)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 20px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font-weight:600;color:var(--soft);white-space:nowrap}
+.tabs button:focus-visible{outline-offset:-3px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.draft{font:18px/1.62 var(--read);max-width:66ch} .draft>*+*{margin-top:1em} .draft h3{font:650 19px/1.3 var(--sans);margin-top:1.5em} .draft ol{padding-left:1.4em}
+.ref{background:none;border:0;padding:0 1px;color:var(--accent);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:2px}
+.sources{padding-left:1.4em;font-size:15px;max-width:72ch} .sources li+li{margin-top:10px} .sources li.hit{background:var(--tint)}
+.chart{font:15px/1.4 var(--sans);background:var(--bg);border-radius:8px;padding:16px} .chart figcaption{margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,190px) 1fr 58px;gap:12px;align-items:center;font-size:15px;padding:4px 0}
+.bar i{display:block;height:12px;border-radius:3px;background:#dbe4dd;overflow:hidden} .bar i b{display:block;height:100%;background:#7f998c;border-radius:3px} .bar.hl i b{background:var(--accent)} .bar.hl{font-weight:600}
+.bar span:last-child{text-align:right}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px} .stats b{display:block;font-size:26px;line-height:1.2;font-weight:650}
+.list{list-style:none;padding:0} .list li{padding:12px 0;border-top:1px solid var(--line)} .list li:first-child{border-top:0;padding-top:0}
+.pre{white-space:pre-wrap}
+blockquote{margin:0;font:22px/1.4 var(--read);max-width:34ch}
+/* themes */
+table{width:100%;border-collapse:collapse;font-size:15px} th{text-align:left;font-weight:600;color:var(--soft);font-size:14px} th,td{padding:12px 10px;border-top:1px solid var(--line);vertical-align:top} thead th{border-top:0;padding-top:0} th:first-child,td:first-child{padding-left:0} th:last-child,td:last-child{padding-right:0} td.n,th.n{text-align:right;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px} .two>*{min-width:0}
+details summary{cursor:pointer}
+@media (max-width:900px){.cols,.two{grid-template-columns:minmax(0,1fr)}.side{position:static}.week{grid-template-columns:1fr 1fr}.week>p{grid-column:1/-1}}
+@media (max-width:620px){.wrap{padding-left:16px;padding-right:16px}h1{font-size:26px}.week{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.draft{font-size:17px}
+  .bar{grid-template-columns:minmax(0,1fr) 58px;gap:2px 12px}.bar i{grid-row:2;grid-column:1/-1}
+  thead{display:none} tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)} td,td.n{border:0;padding:0;text-align:left} td:first-child{grid-column:1/-1} td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}
+  .filters select,.filters label,.filters input{width:100%}}
+@media print{header,footer,.side,.tabs,.filters,.back{display:none}.cols{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Article plan</b><nav aria-label="Views">
+  <a href="#plan">Plan</a><a href="#themes">Themes</a><a href="#signals">Signals</a><a href="#voices">Voices</a></nav></div></header>
+<main class="wrap" id="app" tabindex="-1"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script type="application/json" id="seed">__SEED__</script>
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("seed").textContent), app=document.getElementById("app");
+var THEME={}, LEADER={}, TOPIC={};
+D.themes.forEach(function(t){THEME[t.cid]=t;}); D.leaders.forEach(function(l){LEADER[l.slug]=l;});
+D.topics.concat(D.archive).forEach(function(t){TOPIC[t.id]=t;});
+var SRC={gsc:"Search",reddit:"Reddit",podcasts:"Podcasts",forums:"Forums",trade_press:"Trade press",calls:"Customer calls"};
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+/* ---- helpers ---- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
+function utc(iso){return new Date(iso+"T00:00:00Z");}
+function day(iso,wd){var d=utc(iso);return (wd?DAY[d.getUTCDay()]+" ":"")+d.getUTCDate()+" "+MON[d.getUTCMonth()];}
+function monday(iso){var d=utc(iso);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);}
+function plural(n,w){return n+" "+w+(n===1?"":"s");}
+/* Signal links come from outside, so only https ones become links. */
+function link(url,text){return /^https:\/\//.test(url||"")?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+"</a>":esc(text);}
+function strong(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");}
+function pillar(i){return D.narrative.pillars[i];}
+function bar(label,v,max,unit,hl){return '<div class="bar'+(hl?" hl":"")+'"><span>'+esc(label)+'</span><i><b style="width:'+(max?Math.min(100,100*v/max):0)+'%"></b></i><span class="num">'+esc(v)+esc(unit)+"</span></div>";}
+function save(name,text,type){var u=URL.createObjectURL(new Blob([text],{type:type})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}
+function copy(btn,text){
+  var was=btn.dataset.label||(btn.dataset.label=btn.textContent);
+  function done(ok){btn.textContent=ok?"Copied":"Copy failed";setTimeout(function(){btn.textContent=was;},1600);}
+  function old(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}t.remove();btn.focus();done(ok);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true);},old);else old();
+}
+
+/* ---- reviews: kept in this browser only ---- */
+var STORE="article_plan_reviews_v1", reviews={};
+try{var kept=JSON.parse(localStorage.getItem(STORE)||"{}");if(kept&&typeof kept==="object")reviews=kept;}catch(e){}
+function review(id){return reviews[id]||{status:"",note:""};}
+function setReview(id,patch){var r=review(id);reviews[id]={status:"status" in patch?patch.status:r.status,note:"note" in patch?patch.note:r.note};
+  if(!reviews[id].status&&!reviews[id].note)delete reviews[id];
+  try{localStorage.setItem(STORE,JSON.stringify(reviews));}catch(e){}}
+function statusTag(id){var s=review(id).status;return s==="approved"?'<span class="tag ok">Approved</span>':s==="changes"?'<span class="tag no">Changes asked</span>':'<span class="tag">To review</span>';}
+
+/* ---- plan ---- */
+var planFilter={leader:"",status:""};
+function options(list,cur){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===cur?" selected":"")+">"+esc(o[1])+"</option>";}).join("");}
+function card(t){var th=THEME[t.cid];
+  return '<a class="card" href="#article/'+esc(t.id)+'"><span class="small soft">'+day(t.date,true)+" · "+esc(LEADER[t.exec].name)+"</span><h2>"+esc(t.title)+"</h2><p>"+esc(t.angle)+
+    '</p><div class="foot small"><span class="soft">'+(th?plural(t.signals,"signal")+" behind it":"Narrative article")+"</span>"+statusTag(t.id)+"</div></a>";}
+function viewPlan(){
+  var ts=D.topics, first=ts[0].date, last=ts[ts.length-1].date;
+  app.innerHTML='<div class="head"><h1>'+plural(ts.length,"article")+", "+day(first)+" to "+day(last)+" "+last.slice(0,4)+"</h1><p>"+esc(D.narrative.storyline)+
+    '</p></div><div class="row filters"><label>Leader<select id="fLeader">'+options([["","Everyone"]].concat(D.leaders.map(function(l){return [l.slug,l.name];})),planFilter.leader)+
+    '</select></label><label>Review<select id="fStatus">'+options([["","Any status"],["open","To review"],["approved","Approved"],["changes","Changes asked"]],planFilter.status)+
+    '</select></label><button class="btn" id="export">Download reviews</button></div><div id="weeks" aria-live="polite"></div>'+
+    (D.archive.length?'<h2 style="margin:28px 0 12px">Earlier articles</h2><ul class="list panel">'+D.archive.slice().reverse().map(function(t){return "<li>"+day(t.date)+' · <a href="#article/'+esc(t.id)+'">'+esc(t.title)+"</a> · "+esc(LEADER[t.exec]?LEADER[t.exec].name:t.exec)+"</li>";}).join("")+"</ul>":"");
+  function paint(){
+    var shown=ts.filter(function(t){var s=review(t.id).status;return (!planFilter.leader||t.exec===planFilter.leader)&&(!planFilter.status||(planFilter.status==="open"?!s:s===planFilter.status));}), weeks={};
+    shown.forEach(function(t){var w=monday(t.date);(weeks[w]=weeks[w]||[]).push(t);});
+    document.getElementById("weeks").innerHTML=Object.keys(weeks).sort().map(function(w){return '<section class="week"><p>Week of '+day(w)+"</p>"+weeks[w].map(card).join("")+"</section>";}).join("")||'<p class="panel">No articles match these filters.</p>';
+  }
+  document.getElementById("fLeader").onchange=function(){planFilter.leader=this.value;paint();};
+  document.getElementById("fStatus").onchange=function(){planFilter.status=this.value;paint();};
+  document.getElementById("export").onclick=function(){save("reviews-"+D.meta.week+".json",JSON.stringify(D.topics.map(function(t){var r=review(t.id);return {id:t.id,title:t.title,status:r.status||"to review",note:r.note};}),null,1),"application/json");};
+  paint();
+}
+
+/* ---- article ---- */
+function chart(c){var max=Math.max.apply(null,c.rows.map(function(r){return r[1];}));
+  return '<figure class="chart"><figcaption><strong>'+esc(c.title)+'</strong><br><span class="soft">'+esc(c.subtitle)+", source "+c.cite+"</span></figcaption>"+c.rows.map(function(r,i){return bar(r[0],r[1],c.unit==="%"?100:max,c.unit,i===c.hl);}).join("")+"</figure>";}
+function draftHtml(t){
+  var left=(t.charts||[]).slice();
+  return t.draft.split(/\n{2,}/).map(function(p){
+    var html;
+    if(p.indexOf("## ")===0)html="<h3>"+esc(p.slice(3))+"</h3>";
+    else if(/^1\. /.test(p))html="<ol>"+p.split("\n").map(function(l){return "<li>"+esc(l.replace(/^\d+\. /,""))+"</li>";}).join("")+"</ol>";
+    else html="<p>"+esc(p).replace(/\[(\d+)\]/g,'<button class="ref" data-ref="$1" aria-label="Source $1">[$1]</button>').replace(/\n/g,"<br>")+"</p>";
+    left=left.filter(function(c){if(p.indexOf("["+c.cite+"]")<0)return true;html+=chart(c);return false;});
+    return html;
+  }).join("");
+}
+function sources(t){return '<h2 style="margin-top:28px">Sources</h2><ol class="sources" style="margin-top:10px">'+t.citations.map(function(c,i){return '<li id="src-'+(i+1)+'">'+link(c.url,c.label)+"<br>"+esc(c.fact)+"</li>";}).join("")+"</ol>";}
+function promptBars(rows){return rows.map(function(r){return bar(r[0],r[1],100,"%",r[0]===D.brand);}).join("");}
+function when(w){var p=(w||"").split("..");return p.length===2?day(p[0])+" to "+day(p[1]):"";}
+function signalItem(s){var th=THEME[s.cid], long=s.full.length>s.text.length+4;
+  return '<li><p>'+esc(s.text)+"</p>"+(long?'<details class="small"><summary>Original text</summary><p class="soft">'+esc(s.full)+"</p></details>":"")+'<p class="small soft">'+link(s.url,SRC[s.src]||s.src)+" · "+day(s.date)+
+    (s.count>1?" · "+s.count+" calls":"")+(s.src==="calls"?" · paraphrased":"")+(app.dataset.view==="signals"?" · "+(th?'<a href="#theme/'+esc(s.cid)+'">'+esc(th.representative_text)+"</a>":esc(D.unmapped)):"")+"</p></li>";}
+function signalKey(s){return (s.url||"")+"|"+s.text;}
+var TABS={
+  Draft:function(t){return '<div class="row" style="margin-bottom:18px"><button class="btn" id="copyDraft">Copy draft</button><button class="btn" id="saveDraft">Download as text</button><span class="small soft">'+(t.draft.match(/\S+/g)||[]).length+' words</span></div><article class="draft">'+draftHtml(t)+"</article>"+sources(t);},
+  Brief:function(t){var b=t.brief,a=b.ai;
+    return '<div class="stack"><div class="stats">'+b.stats.map(function(s){return '<div><b class="num">'+esc(s.v)+"</b>"+esc(s.l)+"</div>";}).join("")+"</div><p>"+strong(b.story)+"</p><div><h2>Why now</h2><p>"+esc(t.whynow)+"</p></div>"+
+      (b.asks.length?'<div><h2>Buyers are asking</h2><ul style="padding-left:1.2em;margin-top:6px">'+b.asks.map(function(q){return "<li>"+esc(q)+"</li>";}).join("")+"</ul></div>":"")+
+      "<div><h2>Who AI answers name today</h2>"+(a?'<p style="margin:4px 0 10px">“'+esc(a.q)+'”</p>'+promptBars(a.rows)+'<p class="small soft" style="margin-top:8px">Share of '+a.n+" answers that name each company, "+(a.status==="tracked"?"tracked":"test run")+" "+when(a.when)+".</p>":"<p>"+esc(b.field)+"</p>")+"</div></div>";},
+  Evidence:function(t){var keys=t.signal_keys||[], list=D.signals.filter(function(s){return s.cid===t.cid&&keys.indexOf(signalKey(s))>=0;});
+    return list.length?'<p style="margin-bottom:18px">'+list.length+" signals from the theme that are closest to this article.</p><ul class=\"list\">"+list.map(signalItem).join("")+"</ul>":"<p>"+(t.cid?"The signals behind an earlier article are not kept.":"This is a narrative article. The story needs it, and no theme has enough signals to support it yet.")+"</p>";},
+  Promo:function(t){return '<div class="stack"><blockquote>“'+esc(t.promo.quote)+'”</blockquote><div><h2>LinkedIn post</h2><p class="pre" style="margin:8px 0 14px;max-width:60ch">'+esc(t.promo.post)+'</p><button class="btn" id="copyPromo">Copy post</button></div></div>';}
+};
+function viewArticle(id){
+  var t=TOPIC[id]; if(!t)return missing();
+  var th=THEME[t.cid], l=LEADER[t.exec]||{name:t.exec,title:""}, r=review(id), names=Object.keys(TABS);
+  app.innerHTML='<a class="back" href="#plan">Back to the plan</a><div class="head"><h1>'+esc(t.title)+"</h1><p>"+esc(t.angle)+'</p></div><div class="cols"><section class="panel"><div class="tabs" role="tablist" aria-label="Article">'+
+    names.map(function(n,i){return '<button role="tab" id="tab-'+n+'" aria-controls="tabpanel" aria-selected="'+(!i)+'" tabindex="'+(i?-1:0)+'">'+n+"</button>";}).join("")+'</div><div role="tabpanel" id="tabpanel" aria-labelledby="tab-Draft"></div></section><aside class="side stack"><section class="panel"><h2>Your review</h2><div class="row" style="margin:12px 0"><button class="btn" data-s="approved">Approve</button><button class="btn warn" data-s="changes">Ask for changes</button></div><label class="small soft" for="note">Note for the writer</label><textarea id="note">'+esc(r.note)+'</textarea><p class="small soft" style="margin-top:8px">Saved in this browser.</p></section><section class="panel"><dl class="facts"><dt>Leader</dt><dd><a href="#voices">'+esc(l.name)+"</a><br>"+esc(l.title)+"</dd><dt>Date</dt><dd>"+day(t.date,true)+"</dd><dt>Pillar</dt><dd>"+esc(pillar(t.pillar).name)+"</dd><dt>Theme</dt><dd>"+(th?'<a href="#theme/'+esc(t.cid)+'">'+esc(th.representative_text)+"</a>":"None")+"</dd><dt>Story</dt><dd>"+esc(t.fit)+"</dd></dl></section></aside></div>";
+  var tabs=[].slice.call(app.querySelectorAll("[role=tab]")), panel=document.getElementById("tabpanel");
+  function open(n){
+    tabs.forEach(function(b){var on=b.textContent===n;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;});
+    panel.setAttribute("aria-labelledby","tab-"+n); panel.innerHTML=TABS[n](t);
+    on("copyDraft",function(){copy(this,t.title+"\n\n"+t.draft);}); on("copyPromo",function(){copy(this,t.promo.post);});
+    on("saveDraft",function(){save(t.id+".md","# "+t.title+"\n\n"+t.draft+"\n\n## Sources\n"+t.citations.map(function(c,i){return (i+1)+". "+c.label+", "+c.url;}).join("\n")+"\n","text/markdown");});
+    panel.querySelectorAll(".ref").forEach(function(b){b.onclick=function(){panel.querySelectorAll(".hit").forEach(function(x){x.classList.remove("hit");});var li=document.getElementById("src-"+b.dataset.ref);if(li){li.classList.add("hit");li.scrollIntoView({block:"center"});}};});
+  }
+  tabs.forEach(function(b,i){b.onclick=function(){open(b.textContent);};
+    b.onkeydown=function(e){var step=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(step){var n=tabs[(i+step+tabs.length)%tabs.length];open(n.textContent);n.focus();}};});
+  var marks=[].slice.call(app.querySelectorAll("[data-s]"));
+  function paint(){marks.forEach(function(b){b.setAttribute("aria-pressed",review(id).status===b.dataset.s);});}
+  marks.forEach(function(b){b.onclick=function(){setReview(id,{status:review(id).status===b.dataset.s?"":b.dataset.s});paint();};});
+  document.getElementById("note").oninput=function(){setReview(id,{note:this.value});};
+  paint(); open("Draft");
+}
+function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
+
+/* ---- themes ---- */
+function viewThemes(){
+  app.innerHTML='<div class="head"><h1>What wholesalers are asking about</h1><p>'+plural(D.themes.length,"theme")+", ranked by score. The score mixes demand, unanswered questions, room to grow in search and AI answers, and fit with the business.</p></div><section class=\"panel\"><table><thead><tr><th>Theme</th><th>Pillar</th><th class=\"n\">Signals</th><th class=\"n\">Questions</th><th class=\"n\">Search position</th><th class=\"n\">Score</th></tr></thead><tbody>"+
+    D.themes.map(function(t){return '<tr><td><a href="#theme/'+esc(t.cid)+'"><strong>'+esc(t.representative_text)+'</strong></a></td><td data-l="Pillar">'+esc(pillar(t.pillar).name)+'</td><td class="n num" data-l="Signals">'+t.total+'</td><td class="n num" data-l="Questions">'+t.answer_gap.total_questions+'</td><td class="n num" data-l="Search position">'+(t.performance.avg_position==null?"none":t.performance.avg_position)+'</td><td class="n num" data-l="Score"><strong>'+t.final+"</strong></td></tr>";}).join("")+"</tbody></table></section>";
+}
+var PARTS=[["demand","Demand"],["llm_gap","Room in AI answers"],["engagement","Engagement"],["diversity","Source variety"],["relevance","Relevance"],["strategic_hint","Fit with the story"],["icp_fit","Buyer fit"]];
+function viewTheme(cid){
+  var t=THEME[cid]; if(!t)return missing();
+  var arts=D.topics.filter(function(a){return a.cid===cid;}), sigs=D.signals.filter(function(s){return s.cid===cid;}), rivals=Object.keys(t.competitive.landscape);
+  app.innerHTML='<a class="back" href="#themes">All themes</a><div class="head"><h1>'+esc(t.representative_text)+"</h1><p>"+esc(t.supports)+'</p></div><div class="stack"><section class="panel stats"><div><b class="num">'+t.final+'</b>theme score</div><div><b class="num">'+t.total+'</b>signals</div><div><b class="num">'+t.answer_gap.question_density+'%</b>are questions</div><div><b class="num">'+t.breakdown.momentum+'%</b>are recent</div><div><b class="num">'+(t.performance.avg_position==null?"None":t.performance.avg_position)+'</b>average search position</div><div><b class="num">'+t.competitive.density+'%</b>name a competitor</div></section><div class="two"><section class="panel"><h2 style="margin-bottom:10px">What makes up the base score</h2>'+
+    PARTS.map(function(p){return bar(p[1],t.breakdown[p[0]],100,"%",false);}).join("")+'<p class="small soft" style="margin-top:10px">The theme score adds unanswered questions, search position and buying intent, and takes points off for crowded themes.</p></section><section class="panel"><h2 style="margin-bottom:10px">Where the signals come from</h2>'+Object.keys(t.sources).sort(function(a,b){return t.sources[b]-t.sources[a];}).map(function(s){return bar(SRC[s]||s,t.sources[s],t.total,"",false);}).join("")+
+    (rivals.length?'<p class="small soft" style="margin-top:10px">Competitors named: '+esc(rivals.join(", "))+"</p>":"")+(t.withheld_calls?'<p class="small soft">'+plural(t.withheld_calls,"call")+" counted but not shown.</p>":"")+'</section></div><section class="panel"><h2>AI prompts on this theme</h2><ul class="list" style="margin-top:12px">'+
+    (t.prompts.map(function(p){return "<li><p>"+esc(p.prompt)+'</p><p class="small soft" style="margin-bottom:6px">'+(p.status==="suggested"?"Suggested. Not measured yet.":(p.status==="tracked"?"Tracked":"Test run")+", "+p.answers+" answers, "+when(p.window))+"</p>"+(p.status==="suggested"?"":promptBars([[D.brand,p.brand]].concat(Object.keys(p.competitors).map(function(k){return [k,p.competitors[k]];}))))+"</li>";}).join("")||"<li>No prompts for this theme yet.</li>")+
+    '</ul></section>'+(arts.length?'<section class="panel"><h2>Articles from this theme</h2><ul class="list" style="margin-top:12px">'+arts.map(function(a){return '<li><a href="#article/'+esc(a.id)+'">'+esc(a.title)+"</a> · "+esc(LEADER[a.exec].name)+", "+day(a.date)+"</li>";}).join("")+"</ul></section>":"")+'<section class="panel"><h2>Signals</h2><ul class="list" style="margin-top:12px">'+sigs.map(signalItem).join("")+"</ul></section></div>";
+}
+
+/* ---- signals ---- */
+var sigFilter={src:{},q:"",theme:""};
+function viewSignals(){
+  var counts={}; D.signals.forEach(function(s){counts[s.src]=(counts[s.src]||0)+1;});
+  app.innerHTML='<div class="head"><h1>Signals</h1><p>Everything collected in the last '+D.meta.window_days+' days, with the theme it was sorted into. Read the ones left outside the story: a good question there means a rule needs fixing.</p></div><div class="row filters"><label>Search<input type="search" id="q" value="'+esc(sigFilter.q)+'"></label><label>Theme<select id="fTheme">'+
+    options([["","All themes"]].concat(D.themes.map(function(t){return [t.cid,t.representative_text];}),[["none",D.unmapped]]),sigFilter.theme)+'</select></label></div><div class="row" style="margin-bottom:18px" role="group" aria-label="Sources">'+
+    Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];}).map(function(s){return '<button class="btn small" data-src="'+esc(s)+'" aria-pressed="'+!!sigFilter.src[s]+'">'+esc(SRC[s]||s)+' <span class="num">'+counts[s]+"</span></button>";}).join("")+'</div><p id="count" class="soft" style="margin-bottom:10px" aria-live="polite"></p><ul class="list panel" id="list"></ul>';
+  function paint(){
+    var act=Object.keys(sigFilter.src).filter(function(k){return sigFilter.src[k];}), q=sigFilter.q.trim().toLowerCase();
+    var list=D.signals.filter(function(s){return (!act.length||sigFilter.src[s.src])&&(!q||(s.text+" "+s.full).toLowerCase().indexOf(q)>=0)&&(!sigFilter.theme||(sigFilter.theme==="none"?!s.cid:s.cid===sigFilter.theme));});
+    document.getElementById("count").textContent=plural(list.length,"signal")+(list.length>300?", first 300 shown":"");
+    document.getElementById("list").innerHTML=list.slice(0,300).map(signalItem).join("")||"<li>Nothing matches. Clear a filter to see more.</li>";
+  }
+  document.getElementById("q").oninput=function(){sigFilter.q=this.value;paint();};
+  document.getElementById("fTheme").onchange=function(){sigFilter.theme=this.value;paint();};
+  app.querySelectorAll("[data-src]").forEach(function(b){b.onclick=function(){var s=b.dataset.src;sigFilter.src[s]=!sigFilter.src[s];b.setAttribute("aria-pressed",sigFilter.src[s]);paint();};});
+  paint();
+}
+
+/* ---- voices ---- */
+function viewVoices(){
+  app.innerHTML='<div class="head"><h1>Voices and story arcs</h1><p>'+esc(D.narrative.shift)+" "+esc(D.narrative.promise)+'</p></div><div class="two">'+D.leaders.map(function(l){
+    var v=D.voices[l.slug]||{sections:{}}, s=v.sections;
+    return '<section class="panel stack"><div><h2>'+esc(l.name)+'</h2><p class="soft">'+esc(l.title)+"</p></div>"+["territory","tone","interests","cautions"].filter(function(k){return s[k];}).map(function(k){return "<div><h3>"+esc(s[k].heading)+"</h3><p>"+esc(s[k].text)+"</p></div>";}).join("")+
+      '<div><h3>Story arc</h3><ol style="padding-left:1.3em">'+l.arc.map(function(c,i){var t=D.topics.concat(D.archive).filter(function(x){return x.exec===l.slug&&x.arc_step===i+1;})[0];return "<li>"+(t?'<a href="#article/'+esc(t.id)+'">'+esc(c.title)+"</a>, "+day(t.date):esc(c.title)+', <span class="soft">not written yet</span>')+"</li>";}).join("")+"</ol></div></section>";}).join("")+"</div>";
+}
+
+/* ---- routing ---- */
+function missing(){app.innerHTML='<div class="head"><h1>That page is not in this plan</h1><p><a href="#plan">Go to the plan</a></p></div>';}
+var VIEWS={plan:[viewPlan,"plan"],article:[viewArticle,"plan"],themes:[viewThemes,"themes"],theme:[viewTheme,"themes"],signals:[viewSignals,"signals"],voices:[viewVoices,"voices"]};
+function route(focus){
+  var parts=location.hash.slice(1).split("/"), v=VIEWS[parts[0]||"plan"];
+  app.dataset.view=parts[0]||"plan";
+  if(v)v[0](parts[1]);else missing();
+  document.querySelectorAll("nav a").forEach(function(a){if(v&&a.getAttribute("href")==="#"+v[1])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.title=app.querySelector("h1").textContent+" | Article plan";
+  if(focus){window.scrollTo(0,0);app.focus({preventScroll:true});}
+}
+document.getElementById("foot").textContent=(D.meta.mode==="sample"?"Sample data: "+D.brand+", its leaders, competitors, research and every signal are invented. ":"")+(D.meta.author==="offline"?"Articles were filled in from a template, not written by a model. ":"Articles were drafted by Claude. ")+"Run date "+D.meta.generated_on+".";
+window.addEventListener("hashchange",function(){route(true);});
+route(false);
+})();
+</script>
+</body>
+</html>
