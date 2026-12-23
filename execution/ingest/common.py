@@ -1,11 +1,11 @@
 """Helpers shared by the connectors."""
 import hashlib
 import json
-from datetime import date, timedelta
+from datetime import timedelta
 
-from execution.utils.db import get_latest_date
+from execution.utils.db import stored_dates
 from execution.utils.paths import SAMPLES_DIR
-from execution.utils.settings import as_of, config, live_sources
+from execution.utils.settings import as_of, live_sources, window_days
 
 
 def sha256_id(text: str) -> str:
@@ -24,8 +24,17 @@ def sample_json(name: str):
     return json.loads(sample_text(name))
 
 
-def window_start(source: str):
-    """First day to fetch: the day before the last stored signal, or the whole window on a first run."""
-    first = as_of() - timedelta(days=config("sources")["window_days"])
-    latest = get_latest_date(source) if is_live(source) else None
-    return max(first, date.fromisoformat(latest) - timedelta(days=1)) if latest else first
+def window_start():
+    """First day a run looks at."""
+    return as_of() - timedelta(days=window_days())
+
+
+def next_batch(signals, source: str, limit: int):
+    """Up to `limit` signals that are not stored yet. The rest are not in this plan, and most will be out of
+    the window by the next one, about four weeks later. So say so while the limit can still be raised."""
+    stored = stored_dates(source)
+    new = [s for s in signals if stored.get(s["signal_id"], "") < s["date"]]
+    if len(new) > limit:
+        print(f"[warn] {source}: {len(new) - limit} of {len(new)} new signals dropped by the limit of {limit}. "
+              f"Raise {source}.max_signals in config/sources.json to keep them")
+    return new[:limit]

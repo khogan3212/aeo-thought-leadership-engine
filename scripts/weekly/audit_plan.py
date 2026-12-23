@@ -6,7 +6,7 @@ Checks that every figure, label and link agrees everywhere it appears:
   arcs       one article per leader per chapter, chapters in order, dates in order
   stats      the brief's numbers match the theme
   evidence   buyer questions are real public signals in the theme; signal keys exist
-  guardrails no wording from a customer call; company figures are in business_overview.md
+  guardrails no run of seven words from a customer call in any article field; company figures are in business_overview.md
   content    no two articles share a title
   market     each headline figure is backed by one of its cited facts"""
 import json
@@ -20,14 +20,23 @@ from match_article_signals import key  # noqa: E402
 
 from execution.utils import paths  # noqa: E402
 from execution.utils.settings import config  # noqa: E402
-from execution.utils.textmatch import numbers_in  # noqa: E402
+from execution.utils.textmatch import clean, numbers_in  # noqa: E402
 
 RUN = 7  # this many words in a row from a call counts as quoting it
 
 
 def word_runs(text):
-    w = re.findall(r"[a-z']+", text.lower())
+    w = [x.strip("'") for x in re.findall(r"[a-z']+", clean(text))]
+    w = [x for x in w if x]
     return {" ".join(w[i:i + RUN]) for i in range(len(w) - RUN + 1)}
+
+
+def strings(node):
+    """Every piece of text inside a nested record."""
+    if isinstance(node, str):
+        return [node]
+    children = node.values() if isinstance(node, dict) else node if isinstance(node, (list, tuple)) else []
+    return [s for child in children for s in strings(child)]
 
 
 def audit(content, intel, call_texts, foundation):
@@ -65,8 +74,7 @@ def audit(content, intel, call_texts, foundation):
                 probs["evidence"].append(f"{tid}: {len(lost)} signal keys are not in the theme")
             if not t.get("signal_keys"):
                 probs["evidence"].append(f"{tid}: no signals picked for the article")
-        text = " ".join([t["draft"], json.dumps(t["brief"], ensure_ascii=False), t["promo"]["post"], t["insight"]])
-        if hit := sorted(word_runs(text) & spoken):
+        if hit := sorted(set().union(*map(word_runs, strings(t))) & spoken):
             probs["guardrails"].append(f"{tid}: wording matches a customer call: '{hit[0]}'")
 
     # The same check for everything else on the page.
@@ -87,6 +95,11 @@ def audit(content, intel, call_texts, foundation):
 
 
 def main():
+    return 1 if problems() else 0
+
+
+def problems():
+    """Print and return every problem."""
     clusters = json.loads(paths.CLUSTERS_PATH.read_text(encoding="utf-8"))
     probs = audit(json.loads(paths.CONTENT_PATH.read_text(encoding="utf-8")),
                   json.loads(paths.INTEL_PATH.read_text(encoding="utf-8")),
@@ -98,7 +111,7 @@ def main():
             print("  -", m)
     if not probs:
         print("[ok]   audit: articles, themes, evidence and arcs agree")
-    return 1 if probs else 0
+    return [m for msgs in probs.values() for m in msgs]
 
 
 if __name__ == "__main__":

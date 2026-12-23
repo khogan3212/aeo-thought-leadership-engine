@@ -19,6 +19,7 @@ INTELLIGENCE_PATH = TMP_DIR / "opportunity_intelligence.json"
 RANKED_PATH = TMP_DIR / "opportunity_ranked.json"
 SNAPSHOT_PATH = TMP_DIR / "ai_visibility_snapshot.json"
 PARAPHRASES_PATH = TMP_DIR / "call_paraphrases.json"
+DRAFTS_PATH = TMP_DIR / "drafts.json"
 PROMPT_RUNS_PATH = TMP_DIR / "prompt_test_runs.json"
 
 # A run builds everything in STAGE_DIR. Files reach dist/ only after the checks pass.

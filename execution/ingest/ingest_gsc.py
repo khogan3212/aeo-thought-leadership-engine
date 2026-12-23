@@ -8,10 +8,9 @@ import json
 import os
 import re
 from collections import defaultdict
-from datetime import timedelta
 from pathlib import Path
 
-from execution.ingest.common import is_live, sample_json, sha256_id
+from execution.ingest.common import is_live, sample_json, sha256_id, window_start
 from execution.normalize.normalize_signal_schema import normalize_signal
 from execution.utils.db import insert_signals
 from execution.utils.settings import as_of, config
@@ -54,9 +53,18 @@ def load_oauth_creds():
 
 
 def fetch_rows(service, site: str, start: str, end: str):
-    body = {"startDate": start, "endDate": end, "dimensions": ["query", "page", "country", "device"],
-            "rowLimit": config("sources")["gsc"]["row_limit"]}
-    return service.searchanalytics().query(siteUrl=site, body=body).execute().get("rows", [])
+    """Every row, a page at a time, up to max_rows."""
+    cfg, rows = config("sources")["gsc"], []
+    while len(rows) < cfg["max_rows"]:
+        body = {"startDate": start, "endDate": end, "dimensions": ["query", "page", "country", "device"],
+                "rowLimit": min(cfg["row_limit"], cfg["max_rows"] - len(rows)), "startRow": len(rows)}
+        page = service.searchanalytics().query(siteUrl=site, body=body).execute().get("rows", [])
+        if not page:
+            return rows
+        rows += page
+    print(f"[warn] gsc: stopped at {len(rows)} rows, so some queries may be missing. "
+          "Raise gsc.max_rows in config/sources.json to read more")
+    return rows
 
 
 def to_signals(rows, site: str, run_date: str):
@@ -107,10 +115,8 @@ def run():
         site = os.getenv("GSC_PROPERTY")
         if not site:
             raise RuntimeError("Set GSC_PROPERTY")
-        # Always the full window: a delta would replace a query's month of impressions with a day's.
-        start = end - timedelta(days=config("sources")["window_days"])
         rows = fetch_rows(build("searchconsole", "v1", credentials=load_oauth_creds()),
-                          site, start.isoformat(), end.isoformat())
+                          site, window_start().isoformat(), end.isoformat())
     else:
         site, rows = "sc-domain:northwind.example", sample_json("gsc.json")["rows"]
     written = insert_signals(to_signals(rows, site, end.isoformat()))

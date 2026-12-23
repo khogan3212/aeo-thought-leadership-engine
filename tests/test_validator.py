@@ -82,6 +82,16 @@ CASES = {
     "answer share": (add("We appear in 9% of answers."), "AI-answer share"),
     "long dash": (add("Count now — not later."), "em or en dash"),
     "figure from nowhere": (add("It saves 83% of the time."), "figure 83 is not"),
+    "figure from nowhere in the title": (put(["title"], "97% of wholesalers lose stock"), "title: figure 97 is not"),
+    "figure from nowhere in the angle": (put(["angle"], "It costs 5000 cases a year"), "angle: figure 5000 is not"),
+    "figure from nowhere in the hook": (put(["hook"], "Save 97% of stock"), "hook: figure 97 is not"),
+    "figure from nowhere in the thesis": (put(["brief", "thesis"], "Save 97% of stock"), "thesis: figure 97 is not"),
+    "competitor in the title": (put(["title"], "Better than Vantrell"), "title names a competitor"),
+    "competitor in the hook": (put(["hook"], "Vantrell customers wait"), "hook names a competitor"),
+    "internal term in the hook": (put(["hook"], "Our demand score is high"), "hook exposes an internal term"),
+    "single digit growth": (add("We grew 9x."), "figure 9 is not"),
+    "single digit ratio": (add("We won 3 in 5 deals."), "figure 3 is not"),
+    "company figure with another unit": (add("We planned 6.2 billion deliveries."), "figure 6.2 is not"),
     "company figure misused": (add("We hired 1,940 people."), "not next to 'wholesalers'"),
     "too many charts": (whole(lambda c: c["topics"][0].update(charts=c["topics"][0]["charts"] * 3)), "at most 2 charts"),
     "chart type": (put(["charts", 0, "type"], "pie"), "type must be"),
@@ -115,6 +125,11 @@ def test_each_rule_catches_its_problem(name, content, built):
     change, message = CASES[name]
     change(content)
     assert any(message in e for e in v.check_content(content, built[1])), v.check_content(content, built[1])
+
+
+def test_digits_that_are_not_claims_pass(content, built):
+    add("In Q3 the B2B orders close at 6am, or 10:30 pm on Fridays.\n\n1. Count.\n2. Write it down.")(content)
+    assert v.check_content(content, built[1]) == []
 
 
 def test_archived_articles_are_not_held_to_the_current_length(content, built):
@@ -155,6 +170,18 @@ def test_audit_catches_call_wording_and_untraceable_figures(content, built):
     content["topics"][0]["draft"] += " " + built[2][0]
     assert "customer call" in audit.audit(content, built[1], built[2], FOUNDATION)["guardrails"][0]
     assert len(audit.audit(built[0], built[1], [], "")["guardrails"]) == 2
+
+
+@pytest.mark.parametrize("path", [["title"], ["angle"], ["hook"], ["brief", "thesis"], ["promo", "quote"], ["playbook", "data"]])
+def test_audit_catches_call_wording_in_every_field(path, content, built):
+    put(path, [built[2][0]] if path[-1] == "data" else built[2][0])(content)
+    assert "customer call" in audit.audit(content, built[1], built[2], FOUNDATION)["guardrails"][0]
+
+
+def test_curly_quotes_do_not_hide_call_wording(content, built):
+    call = "We don't know what's on the shelf until it's gone"  # every run of seven words has an apostrophe
+    put(["title"], "He said \u2018" + call.replace("'", "\u2019") + "\u2019")(content)
+    assert "customer call" in audit.audit(content, built[1], [call], FOUNDATION)["guardrails"][0]
 
 
 def test_audit_catches_call_wording_on_a_theme_page(built):

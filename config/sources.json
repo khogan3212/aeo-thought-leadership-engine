@@ -10,7 +10,7 @@
     "keywords": ["cold chain", "food waste", "route planning", "delivery routes", "stock count", "stocktake", "order cut-off", "same-day", "safety stock", "shelf life", "driver shortage", "shift pattern"],
     "max_signals": 60, "results_per_keyword": 15
   },
-  "gsc": {"row_limit": 400, "min_chars": 9, "min_words": 3, "min_impressions": 8},
+  "gsc": {"row_limit": 25000, "max_rows": 100000, "min_chars": 9, "min_words": 3, "min_impressions": 8},
   "podcasts": {
     "feeds": {},
     "queries": ["food wholesale operations", "cold chain logistics", "warehouse stock accuracy", "last mile food delivery"],

@@ -7,13 +7,16 @@ import shutil
 import sys
 
 import audit_plan
+import author_plan
 import build_app
 import validate_content
 from execution.utils import paths
 
 
 def main():
-    if validate_content.main(paths.CONTENT_PATH) or audit_plan.main():
+    if problems := validate_content.problems(paths.CONTENT_PATH) or audit_plan.problems():
+        if paths.DRAFTS_PATH.exists():
+            author_plan.forget_drafts(problems)
         sys.exit("[fail] nothing was published")
     build_app.main()
     paths.ensure_dirs()
@@ -21,6 +24,7 @@ def main():
         tmp = paths.DIST_DIR / (src.name + ".new")
         shutil.copyfile(src, tmp)
         os.replace(tmp, paths.DIST_DIR / src.name)
+    paths.DRAFTS_PATH.unlink(missing_ok=True)  # published, so there is nothing left to resume
     print(f"\nOpen {paths.DIST_DIR / paths.PAGE_PATH.name}")
 
 

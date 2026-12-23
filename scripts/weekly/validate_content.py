@@ -2,7 +2,8 @@
 """The gate. Nothing reaches dist/ unless this passes.
 
 Checks each article on its own: required fields, brief, length, citations, charts, promo copy, competitor
-names, internal terms, and figures that nobody can trace. audit_plan.py checks them against each other.
+names, internal terms, and figures that nobody can trace. The figure check compares numbers written in
+digits. It cannot tell whether a number is used for the right thing, or see one spelled out in words. audit_plan.py checks them against each other.
 
 Usage: python scripts/weekly/validate_content.py [content.json]
 Exit 0 = publishable. Exit 1 = do not publish (problems printed)."""
@@ -20,6 +21,8 @@ from execution.utils.textmatch import clean, names_any, numbers_in  # noqa: E402
 TOPIC_KEYS = ["id", "week", "date", "exec", "fn", "source", "title", "angle", "hook", "formats", "fit", "brief",
               "playbook", "draft", "citations", "promo"]
 UNITS = ("%", " min", "")
+# Digits that are not claims: citation markers, list numbers, clock times and quarters.
+NOT_CLAIMS = re.compile(r"\[\d+\]|^\s*\d+[.)]\s|\b\d{1,2}(:\d\d)?\s?[ap]m\b|\bQ[1-4]\b|\bB2[BC]\b", re.I | re.M)
 
 
 def words(s):
@@ -84,22 +87,24 @@ def check_draft(t, tid, errs):
     for c in cites:
         if not (c.get("url") or "").startswith("https://") or not c.get("label") or not c.get("fact"):
             errs.append(f"{tid}: citation needs label, https url and fact: {c.get('label') or c}")
-    check_public_text(f"{t['title']}\n{t['angle']}\n{draft}", f"{tid}: draft", errs)
-    check_figures(draft, cites, tid, errs)
+    for name, text in (("title", t["title"]), ("angle", t["angle"]), ("hook", t["hook"]),
+                       ("thesis", t["brief"].get("thesis") or ""), ("draft", draft)):
+        check_public_text(text, f"{tid}: {name}", errs)
+        check_figures(text, cites, f"{tid}: {name}", errs)
 
 
-def check_figures(draft, cites, tid, errs):
-    """Every figure of two digits or more must come from a cited fact or the allowed company figures."""
-    known = numbers_in(" ".join(c.get("fact") or "" for c in cites))
+def check_figures(text, cites, tag, errs):
+    """Every figure must come from a cited fact, or be an allowed company figure next to its noun."""
     for f in config("guardrails")["company_figures"]:
-        known |= numbers_in(f["figure"])
-        for m in re.finditer(rf"(?<!\d){re.escape(f['figure'])}(?!\d)", draft):
-            if f["noun"] not in draft[max(0, m.start() - 60):m.end() + 60]:
-                errs.append(f"{tid}: company figure '{f['figure']}' is not next to '{f['noun']}'")
-    body = re.sub(r"\[\d+\]", "", draft)
-    for n in sorted(numbers_in(body) - known):
-        if len(n) >= 2:
-            errs.append(f"{tid}: figure {n} is not in a cited fact or the company figures")
+        near = lambda m: text[max(0, m.start() - 60):m.end() + 60]  # noqa: E731
+        found = list(re.finditer(rf"(?<!\d){re.escape(f['figure'])}(?!\d)", text))
+        if any(f["noun"] not in near(m) for m in found):
+            errs.append(f"{tag}: company figure '{f['figure']}' is not next to '{f['noun']}'")
+        for m in reversed(found):
+            text = text[:m.start()] + text[m.end():]
+    known = numbers_in(" ".join(c.get("fact") or "" for c in cites))
+    for n in sorted(numbers_in(NOT_CLAIMS.sub(" ", text)) - known):
+        errs.append(f"{tag}: figure {n} is not in a cited fact or the company figures")
 
 
 def check_charts(t, tid, errs):
@@ -224,20 +229,25 @@ def check_content(content, intel):
 
 
 def main(path):
+    return 1 if problems(path) else 0
+
+
+def problems(path):
+    """Print and return every problem."""
     try:
         content = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
         intel = json.loads(paths.INTEL_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as err:
         print(f"[fail] cannot read the content: {err}")
-        return 1
+        return [str(err)]
     errs = check_content(content, intel)
     if errs:
         print(f"[fail] validate: {len(errs)} problem(s)")
         for e in errs:
             print("  -", e)
-        return 1
+        return errs
     print(f"[ok]   validate: {len(content['topics'])} articles, {len(content['archive'])} earlier")
-    return 0
+    return []
 
 
 if __name__ == "__main__":

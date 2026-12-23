@@ -114,11 +114,15 @@ function copy(btn,text){
 }
 
 /* ---- reviews: kept in this browser only ---- */
-var STORE="article_plan_reviews_v1", reviews={};
+/* A review belongs to the text it was made on. If an article is written again, it starts unreviewed. */
+var STORE="article_plan_reviews_v2", reviews={};
+function reviewKey(id){var t=TOPIC[id], s=JSON.stringify([t.title,t.angle,t.draft,t.promo,t.citations]), h=5381, g=52711, i, c;
+  for(i=0;i<s.length;i++){c=s.charCodeAt(i);h=(h*33^c)>>>0;g=(g*31^c)>>>0;}
+  return id+"@"+h.toString(16)+g.toString(16);}
 try{var kept=JSON.parse(localStorage.getItem(STORE)||"{}");if(kept&&typeof kept==="object")reviews=kept;}catch(e){}
-function review(id){return reviews[id]||{status:"",note:""};}
-function setReview(id,patch){var r=review(id);reviews[id]={status:"status" in patch?patch.status:r.status,note:"note" in patch?patch.note:r.note};
-  if(!reviews[id].status&&!reviews[id].note)delete reviews[id];
+function review(id){return reviews[reviewKey(id)]||{status:"",note:""};}
+function setReview(id,patch){var r=review(id),k=reviewKey(id);reviews[k]={status:"status" in patch?patch.status:r.status,note:"note" in patch?patch.note:r.note};
+  if(!reviews[k].status&&!reviews[k].note)delete reviews[k];
   try{localStorage.setItem(STORE,JSON.stringify(reviews));}catch(e){}}
 function statusTag(id){var s=review(id).status;return s==="approved"?'<span class="tag ok">Approved</span>':s==="changes"?'<span class="tag no">Changes asked</span>':'<span class="tag">To review</span>';}
 

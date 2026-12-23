@@ -100,6 +100,25 @@ def test_gsc_sends_the_expected_query():
     assert sent["siteUrl"] == "sc-domain:example.com" and sent["body"]["dimensions"][0] == "query"
 
 
+class PagedSearch:
+    def __init__(self, total): self.total, self.bodies = total, []
+    def searchanalytics(self): return self
+    def query(self, siteUrl, body): self.bodies.append(body); return self
+
+    def execute(self):
+        start, size = self.bodies[-1].get("startRow", 0), self.bodies[-1]["rowLimit"]
+        return {"rows": list(range(start, min(start + size, self.total)))}
+
+
+def test_gsc_reads_every_page_and_warns_when_it_stops(monkeypatch, capsys):
+    monkeypatch.setitem(settings.config("sources")["gsc"], "row_limit", 10)
+    monkeypatch.setitem(settings.config("sources")["gsc"], "max_rows", 45)
+    assert ingest_gsc.fetch_rows(PagedSearch(32), "s", "a", "b") == list(range(32))
+    assert "[warn]" not in capsys.readouterr().out
+    assert ingest_gsc.fetch_rows(PagedSearch(99), "s", "a", "b") == list(range(45))
+    assert "[warn] gsc: stopped at 45 rows" in capsys.readouterr().out
+
+
 def test_podcast_feed_and_search_become_signals():
     episodes = ingest_podcasts.parse_rss((FIXTURES / "feed.xml").read_bytes(), "Test feed", SINCE)
     episodes += ingest_podcasts.parse_itunes(fixture("itunes_search.json"), SINCE)
@@ -127,10 +146,47 @@ def test_call_signals_carry_no_identity():
     assert "Person" not in json.dumps(out) and "Company" not in json.dumps(out)
 
 
-def test_window_starts_a_day_before_the_last_live_signal(monkeypatch):
-    monkeypatch.setenv("AEO_LIVE_SOURCES", "reddit")
+def test_window_setting_reaches_the_connectors(monkeypatch):
     monkeypatch.setenv("AEO_AS_OF", "2025-06-02")
-    monkeypatch.setattr(common, "get_latest_date", lambda source: "2025-05-30")
-    assert common.window_start("reddit") == date(2025, 5, 29)
-    monkeypatch.setattr(common, "get_latest_date", lambda source: None)
-    assert common.window_start("reddit") == date(2025, 4, 28)
+    assert common.window_start() == date(2025, 4, 28)
+    monkeypatch.setenv("SIGNAL_WINDOW_DAYS", "70")
+    assert common.window_start() == date(2025, 3, 24)
+
+
+def listing(keyword, posts=15):
+    return {"data": {"children": [{"data": {
+        "name": f"{keyword}{i}", "created_utc": 1748700000, "title": f"How do you handle {keyword} number {i}?"}}
+        for i in range(posts)]}}
+
+
+@pytest.mark.parametrize(("days", "period"), [("28", "month"), ("", "year"), ("400", "all")])
+def test_reddit_search_covers_the_window(monkeypatch, capsys, days, period):
+    monkeypatch.setenv("SIGNAL_WINDOW_DAYS", days)
+    monkeypatch.setenv("AEO_AS_OF", "2025-06-02")
+    for name in ("REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "REDDIT_USER_AGENT"):
+        monkeypatch.setenv(name, "x")
+    asked = []
+
+    def answer(method, url, params=None, **_kw):
+        asked.append(params)
+        return Response({"access_token": "t"} if method == "POST" else listing(params["q"]))
+    monkeypatch.setattr("requests.request", answer)
+    ingest_reddit.fetch_listings(sleep=lambda s: None)
+    assert {p["t"] for p in asked if p} == {period}
+    assert "'cold chain' may have more posts" in capsys.readouterr().out  # a full page, all inside the window
+
+
+def test_reddit_limit_is_shared_and_drops_are_announced(monkeypatch, capsys):
+    keywords = settings.config("sources")["reddit"]["keywords"]
+    signals = ingest_reddit.to_signals([listing(k) for k in keywords], SINCE)
+    assert len(signals) == 15 * len(keywords)
+    stored = {}
+    monkeypatch.setattr(common, "stored_dates", lambda source: stored)
+    first = common.next_batch(signals, "reddit", 60)
+    assert f"[warn] reddit: {len(signals) - 60} of {len(signals)} new signals dropped" in capsys.readouterr().out
+    assert len(first) == 60 and all(any(k in s["content"] for s in first) for k in keywords)
+    for _ in range(3):
+        stored.update({s["signal_id"]: s["date"] for s in common.next_batch(signals, "reddit", 60)})
+    assert len(stored) == len(signals)
+    newer = {**signals[0], "date": "2025-06-01"}
+    assert common.next_batch([signals[0], newer], "reddit", 60) == [newer]  # asked again since

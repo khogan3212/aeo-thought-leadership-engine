@@ -12,7 +12,11 @@ Writing has two backends (AUTHOR_BACKEND):
 
 Every number on the brief comes from intel.json, never from the writer.
 
+Drafts from Claude are saved as they pass, in .tmp/drafts.json. If a later one fails, nothing is staged, and the
+next run picks up the saved ones.
+
 Reads intel.json, voices.json, config/leaders.json, config/market.json. Writes the staged content.json."""
+import hashlib
 import json
 import os
 import re
@@ -21,7 +25,7 @@ from datetime import date, timedelta
 
 from cluster_themes import THEME
 from execution.utils import paths
-from execution.utils.settings import as_of, config, live_sources, week_of
+from execution.utils.settings import as_of, config, live_sources, week_of, window_days
 from execution.utils.textmatch import pattern
 from validate_content import check_topic
 
@@ -29,6 +33,7 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 SOURCE_NAMES = {"gsc": "search", "reddit": "Reddit", "podcasts": "podcasts", "forums": "forums",
                 "trade_press": "trade press", "calls": "customer calls"}
 MAX_ATTEMPTS = 3
+ARCS_FINISHED = "[fail] every arc is finished. Add chapters to config/leaders.json."
 
 
 # ---------------------------------------------------------------- choosing
@@ -56,28 +61,60 @@ def pick_theme(chapter, intel, used):
     return min(options)[3] if options else None
 
 
+def this_run():
+    """(week, mode) of the plan this run makes."""
+    return week_of(as_of()).isoformat(), "live" if live_sources() else "sample"
+
+
+def current_week():
+    """The week of the plan in dist/, or None."""
+    published = paths.DIST_DIR / "content.json"
+    return json.loads(published.read_text(encoding="utf-8"))["meta"]["week"] if published.exists() else None
+
+
 def previous_plan(week, mode):
-    """Earlier articles, newest run last. This week's own articles are replaced, so a re-run is safe."""
+    """Earlier articles, newest run last. They include this week's own, so a re-run finds nothing to do and
+    reviewed drafts stay as they are. AEO_REPLACE_PLAN=1 leaves this week's out, to write them again.
+    A live run starts afresh over a sample plan, which is invented. A sample run never replaces a live plan."""
     published = paths.DIST_DIR / "content.json"
     if not published.exists():
         return []
     old = json.loads(published.read_text(encoding="utf-8"))
+    if old["meta"]["mode"] == "sample" and mode == "live":
+        return []
     if old["meta"]["mode"] != mode:
-        raise SystemExit(f"[fail] dist/ holds a {old['meta']['mode']} plan. Move it away before a {mode} run.")
+        raise SystemExit("[fail] dist/ holds a live plan. Move it away before a sample run.")
     if old["meta"]["week"] > week:
         raise SystemExit(f"[fail] dist/ holds a later plan ({old['meta']['week']}). Move it away, or set AEO_AS_OF.")
-    return old["archive"] + (old["topics"] if old["meta"]["week"] < week else [])
+    return old["archive"] + ([] if old["meta"]["week"] == week and os.getenv("AEO_REPLACE_PLAN") == "1" else old["topics"])
+
+
+def next_plan_week(archive, day, leaders):
+    """None when a plan is due. Otherwise the week to wait for: a plan covers several weeks, and a new one
+    may not post before the last one has finished."""
+    last = max((t["date"] for t in archive), default="")
+    if plan_slots(day, leaders)[0][0].isoformat() > last:
+        return None
+    while plan_slots(day, leaders)[0][0].isoformat() <= last:
+        day += timedelta(days=7)
+    return week_of(day)
+
+
+def chapters_done(archive, slug):
+    return max([t["arc_step"] for t in archive if t["exec"] == slug], default=0)
 
 
 # ---------------------------------------------------------------- the brief
 
 def public_questions(cluster, n=3):
-    """Real buyer questions, word for word. Customer calls are never quoted."""
+    """Real buyer questions, word for word: the first whole one of a usable length in each signal.
+    Customer calls are never quoted."""
     out = []
     for s in cluster["signals"]:
-        m = re.search(r"([^.!?]{12,200}\?)", s["full"]) if s["src"] != "calls" else None
-        if m and m.group(1).strip() not in out:
-            out.append(m.group(1).strip())
+        sentences = re.split(r"(?<=[.!?])\s+", s["full"]) if s["src"] != "calls" else []
+        q = next((x.strip() for x in sentences if x.strip().endswith("?") and 12 <= len(x.strip()) <= 200), None)
+        if q and q not in out:
+            out.append(q)
     return out[:n]
 
 
@@ -242,6 +279,52 @@ def assemble(ctx, text):
     }
 
 
+def load_drafts():
+    return json.loads(paths.DRAFTS_PATH.read_text(encoding="utf-8")) if paths.DRAFTS_PATH.exists() else {}
+
+
+def save_drafts(drafts):
+    tmp = paths.DRAFTS_PATH.with_suffix(".new")
+    tmp.write_text(json.dumps(drafts, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, paths.DRAFTS_PATH)
+
+
+def forget_drafts(problems):
+    """Drop the saved drafts that the final checks named, so the next run writes those again."""
+    named = "\n".join(problems).lower()
+    save_drafts({slot: d for slot, d in load_drafts().items()
+                 if f"{slot}-" not in named and d["text"]["title"].strip().lower() not in named})
+
+
+def brief_key(ctx, mode):
+    """Changes when a saved draft no longer fits: another theme, chapter, voice, rule, source or model.
+    The signal counts are left out, because live signals change between runs."""
+    prompt = build_prompt({**ctx, "brief": {"story": "", "asks": []}}, [])
+    return hashlib.sha256(json.dumps([prompt, ctx["cid"], mode, os.getenv("AUTHOR_MODEL")]).encode()).hexdigest()
+
+
+def resume_or_write(ctx, write, intel, mode):
+    """The saved draft for this article if it still passes, otherwise a new one, saved at once."""
+    drafts, key = load_drafts(), brief_key(ctx, mode)
+    slot = ctx["id"].rsplit("-", 1)[0]  # leader and chapter, so a rerun in a later week can resume too
+    saved = drafts.get(slot)
+    if saved and saved["key"] == key:
+        try:
+            topic = write_article(ctx, lambda _ctx, _errors: saved["text"], intel, attempts=1)
+            print(f"  {ctx['id']}: using the draft saved by the last run")
+            return topic
+        except SystemExit:
+            pass  # the rules have changed since
+    kept = {}
+
+    def keep(ctx, errors):
+        kept["text"] = write(ctx, errors)
+        return kept["text"]
+    topic = write_article(ctx, keep, intel)
+    save_drafts({**drafts, slot: {"key": key, "text": kept["text"]}})
+    return topic
+
+
 def write_article(ctx, write, intel, attempts=MAX_ATTEMPTS):
     errors = []
     for attempt in range(1, attempts + 1):
@@ -268,9 +351,11 @@ def main():
     voices = json.loads(paths.VOICES_PATH.read_text(encoding="utf-8"))
     leaders, market = config("leaders")["leaders"], config("market")
     shifts = {s["pillar"]: s for s in market["shifts"]}
-    week, mode = week_of(as_of()).isoformat(), "live" if live_sources() else "sample"
+    week, mode = this_run()
     archive = previous_plan(week, mode)
-    done = {ld["slug"]: max([t["arc_step"] for t in archive if t["exec"] == ld["slug"]], default=0) for ld in leaders}
+    if starts := next_plan_week(archive, as_of(), leaders):
+        raise SystemExit(f"[fail] the current plan is still running. The next one starts in the week of {starts}")
+    done = {ld["slug"]: chapters_done(archive, ld["slug"]) for ld in leaders}
     backend, write = writer()
 
     topics, used, finished = [], {}, set()
@@ -287,20 +372,21 @@ def main():
             used[cid] = used.get(cid, 0) + 1
         shift, cluster = shifts[chapter["pillar"]], intel.get(cid)
         turn = leaders.index(leader) + step - 1
-        topics.append(write_article({
+        ctx = {
             "id": f"{slug.split('-')[0]}-ch{step}-{week.replace('-', '')}", "week": week, "date": day.isoformat(),
             "leader": leader, "voice": voices[slug], "chapter": chapter, "arc_step": step, "turn": turn,
             "cid": cid, "cluster": cluster, "shift": shift, "citations": choose_citations(shift, turn),
             "brief": demand_brief(cluster) if cluster else narrative_brief(shift),
-        }, write, intel))
+        }
+        topics.append(write_article(ctx, write, intel) if backend == "offline" else resume_or_write(ctx, write, intel, mode))
     if finished:
         print(f"  [note] arc finished, write new chapters in config/leaders.json: {', '.join(sorted(finished))}")
     if not topics:
-        raise SystemExit("[fail] every arc is finished. Add chapters to config/leaders.json.")
+        raise SystemExit(ARCS_FINISHED)
 
     content = {
         "meta": {"week": week, "month": date.fromisoformat(topics[0]["date"]).strftime("%B %Y"), "mode": mode,
-                 "generated_on": as_of().isoformat(), "window_days": config("sources")["window_days"], "author": backend},
+                 "generated_on": as_of().isoformat(), "window_days": window_days(), "author": backend},
         "market": {"shifts": [{**{k: s[k] for k in ("pillar", "title", "summary", "stat")},
                                "cites": [{k: x[k] for k in ("label", "url", "fact")} for x in s["cites"]]}
                               for s in market["shifts"]]},

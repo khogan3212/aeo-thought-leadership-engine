@@ -39,5 +39,10 @@ def as_of():
     return date.today() if live_sources() else date.fromisoformat(SAMPLE_WEEK)
 
 
+def window_days():
+    """How many days of signals a run looks at. SIGNAL_WINDOW_DAYS overrides config/sources.json."""
+    return int(os.getenv("SIGNAL_WINDOW_DAYS") or config("sources")["window_days"])
+
+
 def week_of(day):
     return day - timedelta(days=day.weekday())

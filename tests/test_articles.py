@@ -45,6 +45,27 @@ def test_model_paraphrases_drop_anything_that_could_identify_someone():
     assert calls.model_paraphrases(batch, FakeGemini("oops")) == {}
 
 
+@pytest.mark.parametrize("text", [
+    "Priya Raman at Bramble Foods in Leeds asked how to plan around late orders.",
+    "Priya asked how to plan around late orders.", "A buyer at Bramble Foods asked about counts.",
+    "A wholesaler in Leeds asked about counts.", "a wholesaler asked about counts.", ""])
+def test_a_line_that_may_name_someone_is_not_shown(text):
+    assert not calls.is_safe(text)
+
+
+def test_a_kept_paraphrase_is_checked_again(tmp_path, monkeypatch):
+    s = signal("Will it ever match?", "calls")
+    paths = calls.paths
+    monkeypatch.setattr(paths, "CLUSTERS_PATH", tmp_path / "c.json")
+    monkeypatch.setattr(paths, "PARAPHRASES_PATH", tmp_path / "p.json")
+    paths.CLUSTERS_PATH.write_text(json.dumps([{"representative_text": COUNT, "pillar": 0, "signals": [s]}]))
+    paths.PARAPHRASES_PATH.write_text(json.dumps({s["signal_id"]: {"text": "Priya asked.", "kind": "concern", "by": "gemini"}}))
+    monkeypatch.setenv("GOOGLE_API_KEY", "x")
+    monkeypatch.setattr(calls, "model_paraphrases", lambda batch: {x["signal_id"]: None for x in batch})
+    calls.main()
+    assert json.loads(paths.PARAPHRASES_PATH.read_text()) == {s["signal_id"]: None}
+
+
 def test_prompt_runs_count_answers_not_mentions():
     got = runs.summarise("t", ["Osterhaul, osterhaul and Northwind", "Osterhaul", "none"], "2025-06-02")
     assert got["brand_pct"] == 33 and got["competitors"] == {"Osterhaul": 67} and got["runs"] == 3
@@ -78,6 +99,21 @@ def test_theme_choice_words_then_rotation_then_score():
 def test_public_questions_leave_calls_out():
     rows = [{"src": "calls", "full": "Do you ever count the oil?"}, {"src": "forums", "full": "Hello there. How do you count oil?"}]
     assert author_plan.public_questions({"signals": rows}) == ["How do you count oil?"]
+
+
+def test_public_questions_are_whole_sentences():
+    long = "We run three vans and " + "the picks are late " * 12 + "so how do others fix this?"
+    rows = [{"src": "reddit", "full": x} for x in ("Hi. How do we keep milk under 3.5 degrees on a long round?", long)]
+    assert author_plan.public_questions({"signals": rows}) == ["How do we keep milk under 3.5 degrees on a long round?"]
+
+
+def test_the_next_plan_waits_for_the_last_one():
+    leaders = config("leaders")["leaders"]
+    archive = [{"date": "2025-07-03"}]
+    assert author_plan.next_plan_week([], date(2025, 6, 2), leaders) is None
+    assert author_plan.next_plan_week(archive, date(2025, 6, 9), leaders) == date(2025, 6, 30)
+    assert author_plan.next_plan_week(archive, date(2025, 6, 23), leaders) == date(2025, 6, 30)
+    assert author_plan.next_plan_week(archive, date(2025, 7, 1), leaders) is None
 
 
 def test_best_prompt_is_the_closest_measured_one():

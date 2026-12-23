@@ -13,10 +13,11 @@ import os
 import re
 import time
 from datetime import datetime, timezone
+from itertools import chain, zip_longest
 from typing import Any, Dict, List
 
-from execution.ingest.common import is_live, sample_json, sha256_id, window_start
-from execution.utils.settings import config
+from execution.ingest.common import is_live, next_batch, sample_json, sha256_id, window_start
+from execution.utils.settings import config, window_days
 from execution.utils.summarize import summarize_and_write
 from execution.utils.textmatch import is_question, matches
 
@@ -74,22 +75,33 @@ def fetch_listings(sleep=time.sleep) -> List[Dict[str, Any]]:
         raise RuntimeError("Set REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET and REDDIT_USER_AGENT")
     cfg = config("sources")["reddit"]
     headers = {"Authorization": f"bearer {get_reddit_token(*creds)}", "User-Agent": creds[2]}
+    # Reddit only offers fixed periods. Take one that covers the window; to_signals drops what is older.
+    period = next((t for days, t in ((30, "month"), (365, "year")) if window_days() <= days), "all")
     listings = []
     for keyword in cfg["keywords"]:
         resp = safe_request("GET", SEARCH_URL, headers=headers, params={
-            "q": keyword, "sort": "new", "t": "month", "limit": cfg["results_per_keyword"], "type": "link"})
+            "q": keyword, "sort": "new", "t": period, "limit": cfg["results_per_keyword"], "type": "link"})
         if resp.status_code != 200:
             log(f"  '{keyword}': search returned {resp.status_code}, skipping")
             continue
         listings.append(resp.json())
+        posts = (listings[-1].get("data") or {}).get("children") or []
+        dates = [float(p["data"]["created_utc"]) for p in posts if (p.get("data") or {}).get("created_utc")]
+        if len(posts) >= cfg["results_per_keyword"] and dates and \
+                datetime.fromtimestamp(min(dates), tz=timezone.utc).date() >= window_start():
+            print(f"[warn] reddit: '{keyword}' may have more posts in the window than the {len(posts)} read. "
+                  "Raise reddit.results_per_keyword in config/sources.json to get them")
         sleep(1)  # polite pacing
     return listings
 
 
 def to_signals(listings: List[Dict[str, Any]], since) -> List[Dict[str, Any]]:
-    """Reddit listing children -> one raw signal per question asked."""
-    signals, seen = [], set()
+    """Reddit listing children -> one raw signal per question asked. Takes one post from each listing in
+    turn, so a limit on the total cuts every keyword and not just the last ones."""
+    per_listing, seen = [], set()
     for listing in listings:
+        posts = []
+        per_listing.append(posts)
         for child in (listing.get("data") or {}).get("children") or []:
             d = child.get("data") or {}
             if d.get("name") in seen or not d.get("created_utc"):
@@ -98,6 +110,8 @@ def to_signals(listings: List[Dict[str, Any]], since) -> List[Dict[str, Any]]:
             posted = datetime.fromtimestamp(float(d["created_utc"]), tz=timezone.utc).date()
             if posted < since:
                 continue
+            signals = []
+            posts.append(signals)
             for question in infer_questions(f"{d.get('title', '')} {d.get('selftext') or ''}"):
                 signals.append({
                     "signal_id": sha256_id(f"reddit::{question}"),
@@ -112,12 +126,14 @@ def to_signals(listings: List[Dict[str, Any]], since) -> List[Dict[str, Any]]:
                     "metadata": {"subreddit": d.get("subreddit"), "title": d.get("title"),
                                  "post_score": d.get("score"), "comments": d.get("num_comments")},
                 })
-    return signals[:config("sources")["reddit"]["max_signals"]]
+    turns = chain.from_iterable(zip_longest(*per_listing, fillvalue=[]))
+    return list(chain.from_iterable(turns))
 
 
 def run():
     listings = fetch_listings() if is_live("reddit") else [sample_json("reddit.json")]
-    written = summarize_and_write(to_signals(listings, window_start("reddit")), "Reddit question")
+    signals = next_batch(to_signals(listings, window_start()), "reddit", config("sources")["reddit"]["max_signals"])
+    written = summarize_and_write(signals, "Reddit question")
     log(f"Signals written: {written}")
     return written
 

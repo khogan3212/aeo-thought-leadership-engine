@@ -48,7 +48,20 @@ def test_store_refreshes_a_repeated_signal_and_ignores_an_older_copy():
     db.insert_signals([signal("q", day="2025-05-01", weight=1)])
     rows = db.get_signals()
     assert [(r["date"], r["weight"]) for r in rows] == [("2025-05-28", 9)]
-    assert db.get_latest_date("forums") == "2025-05-28"
+    assert list(db.stored_dates("forums").values()) == ["2025-05-28"]
+
+
+def test_a_sample_run_never_opens_a_database_you_supply(tmp_path, monkeypatch):
+    url = f"sqlite:///{tmp_path / 'mine.db'}"
+    monkeypatch.setenv("AEO_DB_URL", url)
+    monkeypatch.setattr(db, "_engine", None)
+    assert "sample.db" in str(db.get_engine().url)
+
+    monkeypatch.setenv("AEO_LIVE_SOURCES", "reddit")
+    monkeypatch.setattr(db, "_engine", None)
+    assert str(db.get_engine().url) == url
+    with pytest.raises(RuntimeError, match="only for sample runs"):
+        db.reset_signals()
 
 
 def test_store_window_has_two_edges():

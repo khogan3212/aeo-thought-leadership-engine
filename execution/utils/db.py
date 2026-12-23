@@ -2,11 +2,12 @@
 Signal storage layer (SQLite: a single local file, no server or account).
 
 Backed by .data/aeo.db for live runs and .data/sample.db for sample runs, so invented
-and real signals never mix. AEO_DB_URL accepts any SQLAlchemy URL.
+and real signals never mix. AEO_DB_URL moves the live store to any SQLAlchemy URL. A sample run ignores
+it, because a sample run empties its store first.
 
 - insert_signals(): upsert by signal_id
 - get_signals(): read with optional source and recency filters
-- get_latest_date(source_name): watermark for incremental ingestion
+- stored_dates(source_name): what is already stored, so connectors can skip it
 - export_signals_jsonl(): dump the current window to .tmp/signals_raw.jsonl
 """
 import json
@@ -17,7 +18,7 @@ from typing import Optional
 from sqlalchemy import create_engine, text
 
 from execution.utils import paths
-from execution.utils.settings import as_of, config, live_sources
+from execution.utils.settings import as_of, live_sources, window_days
 
 SIGNALS_DDL = [
     """
@@ -55,10 +56,11 @@ _engine = None
 def get_engine():
     global _engine
     if _engine is None:
-        url = os.getenv("AEO_DB_URL")
+        live = bool(live_sources())
+        url = os.getenv("AEO_DB_URL") if live else None
         if not url:
             paths.ensure_dirs()
-            url = f"sqlite:///{paths.DATA_DIR / ('aeo.db' if live_sources() else 'sample.db')}"
+            url = f"sqlite:///{paths.DATA_DIR / ('aeo.db' if live else 'sample.db')}"
         _engine = create_engine(url)
         with _engine.begin() as conn:
             for stmt in SIGNALS_DDL:
@@ -67,7 +69,9 @@ def get_engine():
 
 
 def reset_signals():
-    """Empty the store. Only the sample run calls this, so edits to the samples take effect."""
+    """Empty the sample store, so edits to the samples take effect. Refuses to touch live signals."""
+    if live_sources():
+        raise RuntimeError("reset_signals is only for sample runs")
     with get_engine().begin() as conn:
         conn.execute(text("DELETE FROM signals"))
 
@@ -116,11 +120,11 @@ def get_signals(source_name: Optional[str] = None, days: Optional[int] = None) -
     } for r in rows]
 
 
-def get_latest_date(source_name: str) -> Optional[str]:
-    """Most recent signal date for a source: the incremental-ingestion watermark."""
+def stored_dates(source_name: str) -> dict:
+    """{signal_id: date} for a source."""
     with get_engine().connect() as conn:
-        return conn.execute(text("SELECT MAX(date) FROM signals WHERE source_name = :s"),
-                            {"s": source_name}).scalar()
+        rows = conn.execute(text("SELECT signal_id, date FROM signals WHERE source_name = :s"), {"s": source_name})
+        return {r[0]: r[1] for r in rows}
 
 
 def get_signal_count() -> int:
@@ -129,8 +133,8 @@ def get_signal_count() -> int:
 
 
 def export_signals_jsonl(days: Optional[int] = None) -> int:
-    """Write the current window for the clustering step. SIGNAL_WINDOW_DAYS overrides the config."""
-    days = days or int(os.getenv("SIGNAL_WINDOW_DAYS") or config("sources")["window_days"])
+    """Write the current window for the clustering step."""
+    days = days or window_days()
     paths.ensure_dirs()
     signals = get_signals(days=days)
     with open(paths.SIGNALS_RAW_PATH, "w", encoding="utf-8") as f:

@@ -12,7 +12,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts" / "weekly")]
 # Set before any project import: paths and the .env loader read the environment once.
 # Empty values also stop a developer's own .env from switching a live connector on.
 os.environ["AEO_OUT"] = tempfile.mkdtemp(prefix="aeo-tests-")
-for name in ("AEO_LIVE_SOURCES", "AEO_AS_OF", "AEO_DB_URL", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY", "AUTHOR_BACKEND",
+for name in ("AEO_LIVE_SOURCES", "AEO_AS_OF", "AEO_DB_URL", "AEO_REPLACE_PLAN", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY", "AUTHOR_BACKEND",
              "AUTHOR_MODEL", "SIGNAL_WINDOW_DAYS", "REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET", "REDDIT_USER_AGENT"):
     os.environ[name] = ""
 

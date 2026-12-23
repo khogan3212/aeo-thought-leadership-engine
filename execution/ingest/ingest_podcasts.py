@@ -13,7 +13,7 @@ from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Dict, List
 
-from execution.ingest.common import is_live, sample_text, sha256_id, window_start
+from execution.ingest.common import is_live, next_batch, sample_text, sha256_id, window_start
 from execution.utils.settings import config
 from execution.utils.summarize import summarize_and_write
 from execution.utils.textmatch import matches, names_any
@@ -106,14 +106,15 @@ def to_signals(episodes: List[Dict]) -> List[Dict]:
             "metadata": {"podcast": ep["podcast"], "title": ep["title"], "found_by": ep["found_by"],
                          "competitor_mentions": names_any(combined, rivals)},
         })
-    return signals[:cfg["max_signals"]]
+    return signals
 
 
 def run():
-    since = window_start("podcasts")
+    since = window_start()
     episodes = fetch_episodes(since) if is_live("podcasts") else \
         parse_rss(sample_text("podcasts.xml"), "The Back Door (sample)", since)
-    written = summarize_and_write(to_signals(episodes), "podcast episode description")
+    limit = config("sources")["podcasts"]["max_signals"]
+    written = summarize_and_write(next_batch(to_signals(episodes), "podcasts", limit), "podcast episode description")
     log(f"Signals written: {written} (from {len(episodes)} recent episodes)")
     return written
 
